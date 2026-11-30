@@ -1,0 +1,69 @@
+# Builds the demo app (apps/demo) and publishes its build output to the `demo` branch,
+# which GitHub Pages serves. See docs/apps.md.
+#
+# Only runs in qld-gov-au/project-kit, so forks that inherit this file through updates
+# don't publish a demo. To publish your own app, copy .github/workflows/examples/dist-to-branch.yml.
+
+name: Demo build and deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - apps/demo/**
+      - packages/**
+      - pnpm-lock.yaml
+      - .github/workflows/demo-build-deploy.yml
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: demo-build-deploy
+
+env:
+  APP_DIR: apps/demo # the app to build
+  DIST_DIR: apps/demo/dist # where that app's build output ends up
+  BRANCH: demo # branch to publish to (created on first run)
+
+jobs:
+  publish:
+    if: github.repository == 'qld-gov-au/project-kit'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6 # uses the pnpm version from package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Build
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec turbo run build --filter="./$APP_DIR"
+
+      - name: Publish to branch
+        env:
+          REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          # Start from the existing branch, or a new empty one on the first run.
+          git clone --depth 1 --branch "$BRANCH" "$REPO_URL" publish \
+            || { git init publish && git -C publish checkout -b "$BRANCH"; }
+
+          # Replace everything with the new build output.
+          find publish -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -R "$DIST_DIR"/. publish/
+
+          cd publish
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Build output unchanged, nothing to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "demo: built from ${GITHUB_SHA}"
+          git push "$REPO_URL" "HEAD:$BRANCH"
