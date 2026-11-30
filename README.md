@@ -1,40 +1,51 @@
-# Matrix CMS repository template
+# Project Kit
 
-Bare-bones pnpm/vite + Turborepo monorepo scaffold intended for new repositories and projects.
+> [!WARNING]
+> This is a prototype and is not production ready at this time.
+> Please contact the Smart Service QLD web team if you are interested in reusing this feature.
+
+A starting point for new projects: a pnpm workspace with Vite and Turborepo, standard tests and workflow examples. Fork it, then build your project in `apps/`.
+
+**New here?** Start with [Getting started](docs/getting-started.md). When you fork, this README becomes your project's README: edit it to describe your project.
 
 ## Prerequisites
 
 - Node.js 18+ (Node 20+ recommended)
-- Corepack enableds
+- Corepack enabled
 
-## First-time setup
+## Setup
 
 ```bash
 # Use nvm to set Node
 nvm install --lts
 nvm use --lts
 
-pnpm -v # Verify
-
-# Install project dependencies
+# Install dependencies
 pnpm install
-```
-
-## Quick start
-
-```bash
-pnpm dev
 ```
 
 ## Common commands
 
 ```bash
-pnpm dev
-pnpm build
-pnpm lint
+pnpm dev       # run apps locally
+pnpm build     # build everything
+pnpm lint      # lint everything
+pnpm test      # run all tests
+pnpm docs:nav  # add navigation links to docs pages
 ```
 
 ## Structure
 
-- `apps/*`
-- `packages/*`
+- `apps/*` — your project's applications (empty in Project Kit)
+- `packages/*` — shared packages
+- `docs/` — documentation pages
+- `tests/` — standard tests and shared test helpers
+- `.github/workflows/examples/` — workflows to copy and adapt
+
+## Documentation
+
+- [Getting started](docs/getting-started.md) — fork or template Project Kit, make the README your own
+- [Keeping your project up to date](docs/updating.md) — pull in Project Kit updates while keeping your README and `apps/`
+- [Documentation](docs/documentation.md) — adding docs pages
+- [Tests](docs/tests.md) — running tests, the standard checks and shared helpers
+- [Workflow examples](docs/workflow-examples.md) — publishing build output to a branch or another repository
