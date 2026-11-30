@@ -1,11 +1,11 @@
-# code-warehouse
+# Matrix CMS repository template
 
-Bare-bones pnpm + Turborepo monorepo scaffold.
+Bare-bones pnpm/vite + Turborepo monorepo scaffold intended for new repositories and projects.
 
 ## Prerequisites
 
 - Node.js 18+ (Node 20+ recommended)
-- Corepack enabled
+- Corepack enableds
 
 ## First-time setup
 
@@ -13,10 +13,6 @@ Bare-bones pnpm + Turborepo monorepo scaffold.
 # Use nvm to set Node
 nvm install --lts
 nvm use --lts
-
-# Enable corepack
-corepack enable
-corepack prepare pnpm@10.5.2 --activate # Activate pnpm (recommended: match project version)
 
 pnpm -v # Verify
 
