@@ -36,8 +36,8 @@ pnpm docs:nav  # add navigation links to docs pages
 
 ## Structure
 
-- `apps/*` — your project's applications (empty in Project Kit)
-- `packages/*` — shared packages
+- `apps/*` — your project's applications (Project Kit has an example, `apps/demo`; see [Creating an app](docs/apps.md))
+- `packages/*` — shared packages (Project Kit has an example, `packages/utils`; see [Creating a package](docs/packages.md))
 - `docs/` — documentation pages
 - `tests/` — standard tests and shared test helpers
 - `.github/workflows/examples/` — workflows to copy and adapt
@@ -47,5 +47,7 @@ pnpm docs:nav  # add navigation links to docs pages
 - [Getting started](docs/getting-started.md) — fork or template Project Kit, make the README your own
 - [Keeping your project up to date](docs/updating.md) — pull in Project Kit updates while keeping your README and `apps/`
 - [Documentation](docs/documentation.md) — adding docs pages
+- [Creating an app](docs/apps.md) — add an app with Vite and Turborepo, and how the demo is deployed
+- [Creating a package](docs/packages.md) — share code between apps
 - [Tests](docs/tests.md) — running tests, the standard checks and shared helpers
 - [Workflow examples](docs/workflow-examples.md) — publishing build output to a branch or another repository

@@ -27,7 +27,7 @@ your own projects
 | **Project Kit** | Shared setup used by every project: workspace and build configuration, CI workflows, `tests/`, `docs/` pages about the tooling, and `packages/*` that are useful everywhere. |
 | **Your project** | Your application: everything in `apps/`, your `README.md`, your own `docs/` pages, and any project-specific configuration. |
 
-Project Kit keeps `apps/` empty, so its updates never touch your application code.
+Project Kit's only app is an example, `apps/demo`, which you can keep or delete (see [Creating an app](apps.md#the-demo-app-in-your-fork)). The [update steps](updating.md) keep your `apps/` as it is, so updates never touch your application code.
 
 ## 1. Create your project
 
@@ -60,7 +60,7 @@ Use a template only if you don't need future Project Kit updates, or you need a 
 2. Add project-specific setup, configuration and deployment steps, or put them in your own `docs/` pages and link them from the Documentation list (see [Documentation](documentation.md)).
 3. Keep the links to the Project Kit pages in the Documentation list.
 
-Then commit and push, and build your application in `apps/`.
+Then commit and push, and build your application in `apps/` (see [Creating an app](apps.md)).
 
 ## 3. Recommended GitHub settings
 
