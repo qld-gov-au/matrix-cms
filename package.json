@@ -1,11 +1,13 @@
 {
-  "name": "code-warehouse",
+  "name": "project-kit",
   "private": true,
   "packageManager": "pnpm@10.5.2",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint"
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "docs:nav": "node docs/utils/sync-docs-nav.mjs"
   },
   "devDependencies": {
     "turbo": "^2.0.0"

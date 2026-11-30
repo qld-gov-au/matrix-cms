@@ -1,0 +1,11 @@
+{
+  "name": "@project-kit/tests",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./helpers": "./src/helpers.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
