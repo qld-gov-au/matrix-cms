@@ -11,6 +11,12 @@
     },
     "lint": {
       "dependsOn": ["^lint"]
+    },
+    "test": {
+      "dependsOn": ["^build"]
+    },
+    "@project-kit/tests#test": {
+      "cache": false
     }
   }
 }
