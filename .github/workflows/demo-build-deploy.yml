@@ -8,7 +8,7 @@ name: Demo build and deploy
 
 on:
   push:
-    branches: [main]
+    branches: [development]
     paths:
       - apps/demo/**
       - packages/**
