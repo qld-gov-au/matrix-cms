@@ -50,6 +50,8 @@ Your page goes in `src/App.vue`. See [`apps/demo/src/App.vue`](../apps/demo/src/
 
    `base: "./"` makes the built files use relative paths, so the build works from any folder.
 
+   For GitHub Pages, also add an empty `apps/web/public/.nojekyll` file. It tells Pages to serve your build as it is, instead of running it through Jekyll, which is slower and skips files whose names start with `_`. Use relative paths in `index.html` too (for example `href="./favicon.svg"`).
+
 ## 3. Install and run it
 
 ```bash
