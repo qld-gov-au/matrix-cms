@@ -1,0 +1,27 @@
+# Project Kit demo
+
+An example app built with [Vue](https://vuejs.org/), [Vite](https://vite.dev/) and Turborepo. It shows how an app in `apps/` is set up, and uses the shared [`@project-kit/utils`](../../packages/utils) package.
+
+See [Creating an app](../../docs/apps.md) for how it was made.
+
+## Commands
+
+Run these from the repository root:
+
+```bash
+pnpm --filter @project-kit/demo dev      # run it locally
+pnpm --filter @project-kit/demo build    # build to apps/demo/dist
+pnpm --filter @project-kit/demo preview  # serve the build locally
+```
+
+## Files
+
+- `src/App.vue` — the page
+- `src/main.js` — starts the Vue app
+- `index.html` — the page shell: title, description and favicon
+- `public/` — files copied into the build as they are: `favicon.svg`, and `.nojekyll` so GitHub Pages serves the build without processing it
+- `vite.config.js` — Vite settings (`base: "./"` so the build works on GitHub Pages)
+
+## Deployment
+
+Changes to `main` are built and published to the `demo` branch by [`demo-build-deploy.yml`](../../.github/workflows/demo-build-deploy.yml), and served by GitHub Pages. See [How the demo is deployed](../../docs/apps.md#how-the-demo-is-deployed).
