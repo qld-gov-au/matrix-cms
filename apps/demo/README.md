@@ -18,6 +18,8 @@ pnpm --filter @project-kit/demo preview  # serve the build locally
 
 - `src/App.vue` — the page
 - `src/main.js` — starts the Vue app
+- `index.html` — the page shell: title, description and favicon
+- `public/` — files copied into the build as they are: `favicon.svg`, and `.nojekyll` so GitHub Pages serves the build without processing it
 - `vite.config.js` — Vite settings (`base: "./"` so the build works on GitHub Pages)
 
 ## Deployment
