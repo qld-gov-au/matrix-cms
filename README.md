@@ -1,10 +1,10 @@
-# Project Kit
+# Node Project Kit
 
 > [!WARNING]
 > This is a prototype and is not production ready at this time.
 > Please contact the Smart Service QLD web team if you are interested in reusing this feature.
 
-A starting point for new projects: a pnpm workspace with Vite and Turborepo, standard tests and workflow examples. Fork it, then build your project in `apps/`.
+A starting point for new node projects: a simplified pnpm workspace with Vite and Turborepo, standard tests and workflow examples. Fork it, then build your project in `apps/`. Ideal for developing and embedding modular front-end interfaces into content management systems (CMS), such as [Squiz Matrix](https://matrix.squiz.net/manuals/git).
 
 **New here?** Start with [Getting started](docs/getting-started.md). When you fork, this README becomes your project's README: edit it to describe your project.
 
