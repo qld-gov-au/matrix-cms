@@ -1,0 +1,33 @@
+# Example: build and deploy a Squiz DXP Component Service component.
+#
+# To use it:
+#   1. Copy this file to .github/workflows/ (files in examples/ don't run).
+#   2. Create a GitHub Actions environment named "component-service".
+#   3. Add SQUIZ_DXP_API_TOKEN as an environment secret, and set
+#      SQUIZ_DXP_TENANT_ID and DXP_BASE_URL as environment variables.
+#   4. Set app-dir and, if needed, dist-dir under `with:` below.
+#   5. Restrict the environment to trusted branches and require approval if needed.
+#
+# The output directory must contain a manifest.json supported by the DXP CLI.
+# This deploys a Component Service component, not a static website's dist folder.
+
+name: Deploy component to Squiz DXP
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: component-service-${{ vars.SQUIZ_DXP_TENANT_ID || 'unconfigured' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/build-and-publish.yml
+    with:
+      app-dir: apps/component
+      component-environment: component-service
+    secrets:
+      SQUIZ_DXP_API_TOKEN: ${{ secrets.SQUIZ_DXP_API_TOKEN }}

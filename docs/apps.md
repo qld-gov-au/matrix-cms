@@ -116,7 +116,7 @@ See [Creating a package](packages.md) to make your own.
 
 ## 7. Deploy it
 
-To publish the build output, copy a workflow from [Workflow examples](workflow-examples.md) and set `APP_DIR` to `apps/web`.
+To publish the build output, copy a workflow from [Workflow examples](workflow-examples.md). The branch and repository examples build `apps/web` by default; set `app-dir` under `with:` to build a different app.
 
 ## How the demo is deployed
 

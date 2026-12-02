@@ -7,9 +7,9 @@
 #   3. In this repository: Settings > Secrets and variables > Actions >
 #      New repository secret, named DIST_REPO_TOKEN, containing that token.
 #   4. Copy this file to .github/workflows/ (files in examples/ don't run).
-#   5. Change the values under `env:` below.
+#   5. Set the inputs under `with:` below. See docs/workflow-examples.md.
 #
-# Each run adds a commit to BRANCH in TARGET_REPO containing only the build output.
+# Changed build output is committed to the target repository and branch.
 
 name: Publish dist to repository
 
@@ -24,48 +24,13 @@ permissions:
 concurrency:
   group: publish-dist-repo
 
-env:
-  APP_DIR: apps/web # the app to build
-  DIST_DIR: apps/web/dist # where that app's build output ends up
-  TARGET_REPO: my-org/my-project-dist # repository to publish to (owner/name)
-  BRANCH: main # branch in that repository
-
 jobs:
   publish:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6 # uses the pnpm version from package.json
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: lts/*
-
-      - name: Build
-        run: |
-          pnpm install --frozen-lockfile
-          pnpm exec turbo run build --filter="./$APP_DIR"
-
-      - name: Publish to repository
-        env:
-          REPO_URL: https://x-access-token:${{ secrets.DIST_REPO_TOKEN }}@github.com/${{ env.TARGET_REPO }}.git
-        run: |
-          # Start from the existing branch, or a new empty one if the repository is empty.
-          git clone --depth 1 --branch "$BRANCH" "$REPO_URL" publish \
-            || { git init publish && git -C publish checkout -b "$BRANCH"; }
-
-          # Replace everything with the new build output.
-          find publish -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -R "$DIST_DIR"/. publish/
-
-          cd publish
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Build output unchanged, nothing to publish."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "dist: built from ${GITHUB_REPOSITORY}@${GITHUB_SHA}"
-          git push "$REPO_URL" "HEAD:$BRANCH"
+    uses: ./.github/workflows/build-and-publish.yml
+    with:
+      # Optional: set app-dir or dist-dir to override the shared defaults.
+      target-repo: my-org/my-project-dist
+      target-branch: main
+      commit-message: 'dist: built from ${{ github.repository }}@${{ github.sha }}'
+    secrets:
+      publish-token: ${{ secrets.DIST_REPO_TOKEN }}
