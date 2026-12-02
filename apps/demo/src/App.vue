@@ -39,7 +39,6 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <h1>Project Kit demo</h1>
   <p>
     An example app built with Vue, Vite and Turborepo. Edit
     <code>apps/demo/src/App.vue</code> and save to see it update.
@@ -54,17 +53,17 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.chart-section {
-  margin-top: 2rem;
-  padding: 1rem;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  background-color: #fafafa;
-}
+  .chart-section {
+    margin-top: 2rem;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: #fafafa;
+  }
 
-.chart-container {
-  width: 100%;
-  height: 400px;
-  margin-top: 1rem;
-}
+  .chart-container {
+    width: 100%;
+    height: 400px;
+    margin-top: 1rem;
+  }
 </style>
