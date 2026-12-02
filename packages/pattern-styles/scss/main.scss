@@ -1,0 +1,23 @@
+// Main SCSS entry point - imports design system
+// Using modern @use and @forward syntax (Dart Sass 2.0+)
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: $font-family;
+  margin: 0;
+  padding: 0;
+  color: $text-color;
+  background-color: $bg-color;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+}

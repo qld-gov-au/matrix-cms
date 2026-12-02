@@ -1,0 +1,9 @@
+// Main SCSS entry point - imports pattern styles and component styles
+// Using modern @use syntax for design system packages
+// Using @import for relative component styles (better local file handling)
+
+@use 'pattern-styles/scss/main.scss' as *;
+
+// Component imports will be auto-generated here during build
+// Core components
+@import '../../dxp/component-service/core/text-block/css/text-block.scss';

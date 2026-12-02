@@ -1,0 +1,22 @@
+{
+  "name": "@matrix-cms/pattern-styles",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared SCSS variables, mixins, and design tokens for Matrix CMS components",
+  "main": "./scss/main.scss",
+  "exports": {
+    ".": "./scss/main.scss",
+    "./variables": "./scss/_variables.scss",
+    "./mixins": "./scss/_mixins.scss"
+  },
+  "files": [
+    "scss"
+  ],
+  "keywords": [
+    "scss",
+    "design-system",
+    "pattern-library",
+    "matrix-cms"
+  ]
+}
