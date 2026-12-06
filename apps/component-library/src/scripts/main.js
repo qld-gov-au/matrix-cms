@@ -1,7 +1,7 @@
 // Main JavaScript entry point - exports component classes and utilities
 
 // Import component classes
-export { TextBlock } from '../../dxp/component-service/core/text-block/main.js';
+import { TextBlock } from '../../dxp/component-service/core/text-block/main.js';
 
 // Shared utilities
 export const ComponentRegistry = {
@@ -24,6 +24,12 @@ export const ComponentRegistry = {
     return new ComponentClass(element);
   }
 };
+
+// Auto-register components
+ComponentRegistry.register('text-block', TextBlock);
+
+// Export component classes
+export { TextBlock };
 
 // Log initialization
 console.log('Matrix CMS Component Library loaded');

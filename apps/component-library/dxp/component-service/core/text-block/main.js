@@ -1,6 +1,16 @@
 // Utility to sanitize content for XSS prevention
 function xssSafeContent(content) {
   if (!content) return '';
+  if (typeof document === 'undefined') {
+    // Node.js environment - escape HTML entities
+    return String(content)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+  // Browser environment
   const div = document.createElement('div');
   div.textContent = String(content);
   return div.innerHTML;
@@ -64,17 +74,19 @@ export class TextBlock {
   }
 }
 
-// Auto-initialization for all text-block components on page
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initTextBlocks);
-} else {
-  initTextBlocks();
-}
+// Auto-initialization for all text-block components on page (browser only)
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTextBlocks);
+  } else {
+    initTextBlocks();
+  }
 
-function initTextBlocks() {
-  const elements = document.querySelectorAll('[data-component="text-block"]');
-  elements.forEach(el => new TextBlock(el, {
-    alignment: el.dataset.alignment || 'left',
-    content: el.textContent
-  }));
+  function initTextBlocks() {
+    const elements = document.querySelectorAll('[data-component="text-block"]');
+    elements.forEach(el => new TextBlock(el, {
+      alignment: el.dataset.alignment || 'left',
+      content: el.textContent
+    }));
+  }
 }
