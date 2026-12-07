@@ -14,7 +14,7 @@
     "@matrix-cms/pattern-styles": "workspace:*"
   },
   "devDependencies": {
-    "esbuild": "^0.21.0",
+    "esbuild": "^0.28.1",
     "sass": "^1.70.0"
   },
   "keywords": [
