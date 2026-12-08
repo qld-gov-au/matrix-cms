@@ -1,4 +1,4 @@
-# @project-kit/highcharts
+# @matrix-cms/highcharts
 
 A reusable, vanilla JavaScript wrapper for Highcharts that provides easy chart creation and management.
 
@@ -12,13 +12,13 @@ A reusable, vanilla JavaScript wrapper for Highcharts that provides easy chart c
 ## Installation
 
 ```bash
-pnpm add @project-kit/highcharts
+pnpm add @matrix-cms/highcharts
 ```
 
 ## Quick Start
 
 ```javascript
-import { createChart } from '@project-kit/highcharts';
+import { createChart } from '@matrix-cms/highcharts';
 
 const container = document.getElementById('chart-container');
 const chart = createChart(container, {

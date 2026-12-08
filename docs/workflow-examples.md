@@ -20,7 +20,7 @@ Edit the example's `with:` block to configure what it builds and where it publis
 
 Each run of those two workflows commits the new build output on top of the previous one, so you keep a history and can roll back. Nothing is committed if the output hasn't changed.
 
-For a working example, see [`demo-build-deploy.yml`](../.github/workflows/demo-build-deploy.yml), which uses the same branch publishing steps to publish `apps/demo` to GitHub Pages (see [Creating an app](apps.md#how-the-demo-is-deployed)).
+For a working example, see [`build-and-deploy-demo.yml`](../.github/workflows/build-and-deploy-demo.yml), which uses the same branch publishing steps to publish `apps/demo` to GitHub Pages (see [Creating an app](apps.md#how-the-demo-is-deployed)).
 
 ## Deploy a component to Squiz DXP
 

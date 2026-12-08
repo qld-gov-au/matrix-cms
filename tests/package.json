@@ -1,5 +1,5 @@
 {
-  "name": "@project-kit/tests",
+  "name": "@matrix-cms/tests",
   "private": true,
   "type": "module",
   "exports": {

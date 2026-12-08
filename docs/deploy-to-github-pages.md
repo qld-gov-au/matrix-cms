@@ -22,18 +22,15 @@ Your demo app is already configured for GitHub Pages deployment. Here's what you
 
 ### Step 2: Trigger the Deployment
 
-The workflow file `.github/workflows/demo-build-deploy.yml` automatically runs when you:
+The workflow file `.github/workflows/build-and-deploy-demo.yml` automatically runs when you:
 
 - Push changes to `main` branch that affect:
   - `apps/demo/`
-  - `packages/`
-  - `pnpm-lock.yaml`
-  - `.github/workflows/demo-build-deploy.yml`
 
 Alternatively, you can manually trigger it:
 
 1. Go to **Actions** tab on GitHub
-2. Click **Demo build and deploy** workflow on the left
+2. Click **Build and deploy demo** workflow on the left
 3. Click **Run workflow** → **Run workflow**
 
 ### Step 3: Verify Deployment
@@ -43,8 +40,8 @@ After the workflow completes:
 1. GitHub Pages automatically publishes the `demo` branch
 2. Your app will be available at: `https://OWNER.github.io/REPO/`
 
-For example, if your username is `mitch` and repo is `project-kit`:
-- URL: `https://mitch.github.io/project-kit/`
+For example, if your username is `mitch` and repo is `matrix-cms`:
+- URL: `https://mitch.github.io/matrix-cms/`
 
 You can find this URL in:
 - Repository Settings → Pages
@@ -52,7 +49,7 @@ You can find this URL in:
 
 ## How It Works
 
-The workflow (`.github/workflows/demo-build-deploy.yml`):
+The workflow (`.github/workflows/build-and-deploy-demo.yml`):
 
 1. **Triggered on**: Push to `main` with changes to relevant files
 2. **Builds**: Runs `pnpm build --filter=./apps/demo`
@@ -87,7 +84,7 @@ If this is your first time deploying:
 1. Make sure you've pushed code to `main` branch
 2. Go to **Actions** tab
 3. The workflow may not have run yet
-4. Manually trigger it: **Demo build and deploy** → **Run workflow**
+4. Manually trigger it: **Build and deploy demo** → **Run workflow**
 5. Wait for it to complete (2-3 minutes)
 6. The `demo` branch will be created automatically
 7. Go to Settings → Pages to see your live URL
@@ -118,8 +115,8 @@ If this is your first time deploying:
 
 With `base: "./"`, your app works from any path:
 
-- `https://mitch.github.io/project-kit/` ✓ Works
-- `https://mitch.github.io/project-kit/index.html` ✓ Works
+- `https://mitch.github.io/matrix-cms/` ✓ Works
+- `https://mitch.github.io/matrix-cms/index.html` ✓ Works
 - Sub-pages load correctly with relative paths
 
 ## Custom Domain (Optional)
@@ -147,9 +144,6 @@ The workflow automatically runs when:
 - Branch: main
 - Files changed:
   - apps/demo/**
-  - packages/**
-  - pnpm-lock.yaml
-  - .github/workflows/demo-build-deploy.yml
 ```
 
 So whenever you update the demo app, it auto-deploys.
@@ -160,10 +154,10 @@ Before pushing to GitHub, test the build locally:
 
 ```bash
 # Build the app
-pnpm --filter @project-kit/demo build
+pnpm --filter @matrix-cms/demo build
 
 # Preview the production build
-pnpm --filter @project-kit/demo preview
+pnpm --filter @matrix-cms/demo preview
 ```
 
 This shows you exactly what GitHub Pages will serve.

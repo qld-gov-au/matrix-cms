@@ -1,6 +1,6 @@
-# Project Kit demo
+# Matrix CMS demo
 
-An example app built with [Vue](https://vuejs.org/), [Vite](https://vite.dev/) and Turborepo. It shows how an app in `apps/` is set up, and uses the shared [`@project-kit/utils`](../../packages/utils) package.
+An example app built with [Vue](https://vuejs.org/), [Vite](https://vite.dev/) and Turborepo. It shows how an app in `apps/` is set up, and uses the shared [`@matrix-cms/utils`](../../packages/utils) package.
 
 See [Creating an app](../../docs/apps.md) for how it was made.
 
@@ -9,9 +9,9 @@ See [Creating an app](../../docs/apps.md) for how it was made.
 Run these from the repository root:
 
 ```bash
-pnpm --filter @project-kit/demo dev      # run it locally
-pnpm --filter @project-kit/demo build    # build to apps/demo/dist
-pnpm --filter @project-kit/demo preview  # serve the build locally
+pnpm --filter @matrix-cms/demo dev      # run it locally
+pnpm --filter @matrix-cms/demo build    # build to apps/demo/dist
+pnpm --filter @matrix-cms/demo preview  # serve the build locally
 ```
 
 ## Files
@@ -24,4 +24,4 @@ pnpm --filter @project-kit/demo preview  # serve the build locally
 
 ## Deployment
 
-Changes to `main` are built and published to the `demo` branch by [`demo-build-deploy.yml`](../../.github/workflows/demo-build-deploy.yml), and served by GitHub Pages. See [How the demo is deployed](../../docs/apps.md#how-the-demo-is-deployed).
+Changes to `main` are built and published to the `demo` branch by [`build-and-deploy-demo.yml`](../../.github/workflows/build-and-deploy-demo.yml), and served by GitHub Pages. See [How the demo is deployed](../../docs/apps.md#how-the-demo-is-deployed).

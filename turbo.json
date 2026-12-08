@@ -15,7 +15,7 @@
     "test": {
       "dependsOn": ["^build"]
     },
-    "@project-kit/tests#test": {
+    "@matrix-cms/tests#test": {
       "cache": false
     }
   }

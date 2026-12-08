@@ -4,7 +4,7 @@ A reusable, vanilla JavaScript wrapper for Highcharts that provides easy chart c
 
 ## Overview
 
-The @project-kit/highcharts package is a lightweight abstraction over Highcharts that simplifies common charting tasks while maintaining full access to Highcharts' powerful features.
+The @matrix-cms/highcharts package is a lightweight abstraction over Highcharts that simplifies common charting tasks while maintaining full access to Highcharts' powerful features.
 
 **Location:** `packages/highcharts/`
 
@@ -33,7 +33,7 @@ This installs the `highcharts` dependency for the package.
 ### Basic Usage
 
 ```javascript
-import { createChart } from '@project-kit/highcharts';
+import { createChart } from '@matrix-cms/highcharts';
 
 const chart = createChart(document.getElementById('my-chart'), {
   type: 'line',
@@ -112,7 +112,7 @@ Creates a manager instance for handling multiple charts with a simple API.
 **Example:**
 
 ```javascript
-import { createChartManager } from '@project-kit/highcharts';
+import { createChartManager } from '@matrix-cms/highcharts';
 
 const manager = createChartManager();
 
@@ -148,7 +148,7 @@ Creates a chart that automatically adapts to screen size changes.
 **Example:**
 
 ```javascript
-import { createResponsiveChart } from '@project-kit/highcharts';
+import { createResponsiveChart } from '@matrix-cms/highcharts';
 
 const chart = createResponsiveChart(document.getElementById('responsive'), {
   type: 'line',
@@ -248,7 +248,7 @@ Since this is vanilla JavaScript, it integrates seamlessly with any framework.
 ### Vue 3
 
 ```javascript
-import { createChart } from '@project-kit/highcharts';
+import { createChart } from '@matrix-cms/highcharts';
 
 export default {
   mounted() {
@@ -268,7 +268,7 @@ export default {
 
 ```javascript
 import { useEffect, useRef } from 'react';
-import { createChart } from '@project-kit/highcharts';
+import { createChart } from '@matrix-cms/highcharts';
 
 export function MyChart() {
   const ref = useRef(null);
@@ -297,7 +297,7 @@ export function MyChart() {
 ```svelte
 <script>
   import { onMount } from 'svelte';
-  import { createChart } from '@project-kit/highcharts';
+  import { createChart } from '@matrix-cms/highcharts';
 
   let container;
   let chart;
@@ -319,7 +319,7 @@ export function MyChart() {
 ### Vanilla JavaScript
 
 ```javascript
-import { createChart } from '@project-kit/highcharts';
+import { createChart } from '@matrix-cms/highcharts';
 
 document.addEventListener('DOMContentLoaded', () => {
   const chart = createChart(document.getElementById('chart'), {
@@ -417,7 +417,7 @@ To use the package in your application:
    ```json
    {
      "dependencies": {
-       "@project-kit/highcharts": "workspace:*"
+       "@matrix-cms/highcharts": "workspace:*"
      }
    }
    ```
@@ -429,7 +429,7 @@ To use the package in your application:
 
 3. Import and use in your code:
    ```javascript
-   import { createChart } from '@project-kit/highcharts';
+   import { createChart } from '@matrix-cms/highcharts';
 
    const chart = createChart(containerElement, options);
    ```
@@ -439,7 +439,7 @@ To use the package in your application:
 Run the package tests:
 
 ```bash
-pnpm --filter @project-kit/highcharts test
+pnpm --filter @matrix-cms/highcharts test
 ```
 
 Tests verify:
@@ -456,13 +456,13 @@ From the repository root:
 pnpm install
 
 # Run the demo app with Highcharts integration
-pnpm --filter @project-kit/demo dev
+pnpm --filter @matrix-cms/demo dev
 
 # Build the demo app
-pnpm --filter @project-kit/demo build
+pnpm --filter @matrix-cms/demo build
 
 # Run tests for the highcharts package
-pnpm --filter @project-kit/highcharts test
+pnpm --filter @matrix-cms/highcharts test
 
 # Run all tests in the monorepo
 pnpm test
@@ -499,7 +499,7 @@ hc.print();
 You can also import Highcharts directly:
 
 ```javascript
-import { Highcharts } from '@project-kit/highcharts';
+import { Highcharts } from '@matrix-cms/highcharts';
 
 // Use Highcharts directly if needed
 const License = Highcharts.License;

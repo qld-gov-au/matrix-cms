@@ -8,7 +8,7 @@
 
 A package is shared code that lives in `packages/` and can be used by any app in `apps/` (or by other packages). Use one when two or more apps need the same code, such as helpers, constants or UI components.
 
-Project Kit includes an example, [`packages/utils`](../packages/utils) (`@project-kit/utils`), built with the steps below and used by the [demo app](apps.md). This guide creates a package called `@my-project/utils`. Replace `my-project` and `utils` with your own names.
+Matrix CMS includes an example, [`packages/utils`](../packages/utils) (`@matrix-cms/utils`), built with the steps below and used by the [demo app](apps.md). This guide creates a package called `@my-project/utils`. Replace `my-project` and `utils` with your own names.
 
 ## 1. Create the folder and `package.json`
 
@@ -135,7 +135,7 @@ Add a build only if the package needs one, for example if it's written in TypeSc
 
 ## Packages in your fork
 
-Project Kit's own `packages/` are shared tooling that comes with [updates](updating.md). Packages you add in your project are yours; give them your own names (for example `@matrix-cms/...`) so they never clash with Project Kit's.
+Matrix CMS's own `packages/` are shared tooling that comes with [updates](updating.md). Packages you add in your project are yours; give them your own names (for example `@my-project/...`) so they never clash with Matrix CMS's.
 
 <!-- DOCS_NAV_FOOTER_START -->
 

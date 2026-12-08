@@ -27,10 +27,10 @@ importers:
 
   apps/demo:
     dependencies:
-      '@project-kit/highcharts':
+      '@matrix-cms/highcharts':
         specifier: workspace:*
         version: link:../../packages/highcharts
-      '@project-kit/utils':
+      '@matrix-cms/utils':
         specifier: workspace:*
         version: link:../../packages/utils
       vue:
