@@ -1,6 +1,6 @@
 // Small helpers for writing tests with Node's built-in test runner (node:test).
-// Use them from any workspace package by adding "@project-kit/tests": "workspace:*"
-// to its devDependencies, then: import { readJson } from "@project-kit/tests/helpers";
+// Use them from any workspace package by adding "@matrix-cms/tests": "workspace:*"
+// to its devDependencies, then: import { readJson } from "@matrix-cms/tests/helpers";
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

@@ -1,9 +1,9 @@
 {
   "$schema": "http://localhost:3000/schemas/v1.json",
-  "name": "text-block",
-  "namespace": "matrix-cms-text-block",
-  "displayName": "Text Block",
-  "description": "A simple text block component for displaying rich text content",
+  "name": "example-only",
+  "namespace": "matrix-cms-example-only",
+  "displayName": "Example Only",
+  "description": "A simple example only component for displaying rich text content",
   "version": "1.0.0",
   "type": "edge",
   "mainFunction": "main",
@@ -30,13 +30,6 @@
             "ui:metadata": {
               "inlineEditable": true
             }
-          },
-          "alignment": {
-            "type": "enum",
-            "enum": ["left", "center", "right"],
-            "title": "Text Alignment",
-            "description": "How the text should be aligned",
-            "default": "left"
           }
         }
       }

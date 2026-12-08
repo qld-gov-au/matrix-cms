@@ -1,3 +1,9 @@
+<!-- DOCS_NAV_START -->
+
+[<- Back to Docs Index](../README.md)
+
+<!-- DOCS_NAV_END -->
+
 # Deploying Demo App to GitHub Pages
 
 Your demo app is already configured for GitHub Pages deployment. Here's what you need to do to get it live.
@@ -22,19 +28,18 @@ Your demo app is already configured for GitHub Pages deployment. Here's what you
 
 ### Step 2: Trigger the Deployment
 
-The workflow file `.github/workflows/demo-build-deploy.yml` automatically runs when you:
+The workflow file `.github/workflows/build-and-deploy-demo.yml` automatically runs when you:
 
-- Push changes to `main` branch that affect:
+- Push changes to `development` that affect:
   - `apps/demo/`
-  - `packages/`
-  - `pnpm-lock.yaml`
-  - `.github/workflows/demo-build-deploy.yml`
+  - `.github/workflows/build-and-deploy-demo.yml`
+  - `.github/workflows/build-and-publish.yml`
 
-Alternatively, you can manually trigger it:
+Once the workflow file is also on the default branch, you can manually trigger it:
 
 1. Go to **Actions** tab on GitHub
-2. Click **Demo build and deploy** workflow on the left
-3. Click **Run workflow** → **Run workflow**
+2. Click **Build and deploy demo** workflow on the left
+3. Click **Run workflow**, select `development`, then click **Run workflow**
 
 ### Step 3: Verify Deployment
 
@@ -43,8 +48,8 @@ After the workflow completes:
 1. GitHub Pages automatically publishes the `demo` branch
 2. Your app will be available at: `https://OWNER.github.io/REPO/`
 
-For example, if your username is `mitch` and repo is `project-kit`:
-- URL: `https://mitch.github.io/project-kit/`
+For example, if your username is `mitch` and repo is `matrix-cms`:
+- URL: `https://mitch.github.io/matrix-cms/`
 
 You can find this URL in:
 - Repository Settings → Pages
@@ -52,9 +57,9 @@ You can find this URL in:
 
 ## How It Works
 
-The workflow (`.github/workflows/demo-build-deploy.yml`):
+The workflow (`.github/workflows/build-and-deploy-demo.yml`):
 
-1. **Triggered on**: Push to `main` with changes to relevant files
+1. **Triggered on**: Push to `development` with changes to the demo or its workflows
 2. **Builds**: Runs `pnpm build --filter=./apps/demo`
 3. **Creates demo branch**: If it doesn't exist
 4. **Publishes**: Pushes build output (`apps/demo/dist`) to `demo` branch
@@ -84,20 +89,18 @@ export default defineConfig({
 
 If this is your first time deploying:
 
-1. Make sure you've pushed code to `main` branch
-2. Go to **Actions** tab
-3. The workflow may not have run yet
-4. Manually trigger it: **Demo build and deploy** → **Run workflow**
-5. Wait for it to complete (2-3 minutes)
-6. The `demo` branch will be created automatically
-7. Go to Settings → Pages to see your live URL
+1. Push a change to the demo or its workflows on `development`
+2. Go to the **Actions** tab to see the run
+3. Wait for it to complete (2-3 minutes)
+4. The workflow creates the `demo` branch if it doesn't exist
+5. Go to Settings → Pages to see your live URL
 
 ## Troubleshooting
 
 ### Workflow doesn't run automatically
-- Check that the branch is `main` (not `master`)
-- Verify you pushed changes to relevant files
-- Or manually trigger from Actions tab
+- Check that you pushed to `development`
+- Verify the push changed `apps/demo/` or one of the two workflow files listed above
+- If the workflow is on the default branch, you can also trigger it manually from the **Actions** tab
 
 ### Pages still shows "No deployments yet"
 - Workflow must complete successfully first
@@ -118,8 +121,8 @@ If this is your first time deploying:
 
 With `base: "./"`, your app works from any path:
 
-- `https://mitch.github.io/project-kit/` ✓ Works
-- `https://mitch.github.io/project-kit/index.html` ✓ Works
+- `https://mitch.github.io/matrix-cms/` ✓ Works
+- `https://mitch.github.io/matrix-cms/index.html` ✓ Works
 - Sub-pages load correctly with relative paths
 
 ## Custom Domain (Optional)
@@ -144,12 +147,11 @@ To prevent accidental overwrites:
 The workflow automatically runs when:
 
 ```
-- Branch: main
+- Branch: development
 - Files changed:
   - apps/demo/**
-  - packages/**
-  - pnpm-lock.yaml
-  - .github/workflows/demo-build-deploy.yml
+  - .github/workflows/build-and-deploy-demo.yml
+  - .github/workflows/build-and-publish.yml
 ```
 
 So whenever you update the demo app, it auto-deploys.
@@ -160,10 +162,10 @@ Before pushing to GitHub, test the build locally:
 
 ```bash
 # Build the app
-pnpm --filter @project-kit/demo build
+pnpm --filter @matrix-cms/demo build
 
 # Preview the production build
-pnpm --filter @project-kit/demo preview
+pnpm --filter @matrix-cms/demo preview
 ```
 
 This shows you exactly what GitHub Pages will serve.
@@ -171,7 +173,7 @@ This shows you exactly what GitHub Pages will serve.
 ## Next Steps
 
 1. Enable GitHub Pages (Step 1 above)
-2. Push code to `main` or manually trigger workflow
+2. Push a matching change to `development` or manually trigger the workflow
 3. Wait for deployment (1-3 minutes)
 4. Check the live URL at `https://OWNER.github.io/REPO/`
 
@@ -182,3 +184,9 @@ Your chart and all features will be live and interactive!
 - Main docs: `docs/apps.md` - Full app deployment guide
 - Workflow examples: `docs/workflow-examples.md` - Other deployment options
 - Vite docs: https://vite.dev/guide/static-deploy.html#github-pages
+
+<!-- DOCS_NAV_FOOTER_START -->
+
+[<- Back to Docs Index](../README.md)
+
+<!-- DOCS_NAV_FOOTER_END -->

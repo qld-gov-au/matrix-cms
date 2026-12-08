@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
-import { formatDate } from "@project-kit/utils";
-import { createChart } from "@project-kit/highcharts";
+import { formatDate } from "@matrix-cms/utils";
+import { createChart } from "@matrix-cms/highcharts";
 
 const today = formatDate(new Date());
 const chartContainer = ref(null);
@@ -43,11 +43,11 @@ onBeforeUnmount(() => {
     An example app built with Vue, Vite and Turborepo. Edit
     <code>apps/demo/src/App.vue</code> and save to see it update.
   </p>
-  <p>Today is {{ today }}, formatted by the shared <code>@project-kit/utils</code> package.</p>
+  <p>Today is {{ today }}, formatted by the shared <code>@matrix-cms/utils</code> package.</p>
 
   <section class="chart-section">
     <h2>Chart Example</h2>
-    <p>This chart is created using the <code>@project-kit/highcharts</code> package.</p>
+    <p>This chart is created using the <code>@matrix-cms/highcharts</code> package.</p>
     <div ref="chartContainer" class="chart-container"></div>
   </section>
 </template>

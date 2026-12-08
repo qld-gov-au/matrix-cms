@@ -1,19 +1,17 @@
 # Builds the demo app (apps/demo) and publishes its build output to the `demo` branch,
 # which GitHub Pages serves. See docs/apps.md.
 #
-# Only runs in qld-gov-au/project-kit, so forks that inherit this file through updates
+# Only runs in qld-gov-au/matrix-cms, so forks that inherit this file through updates
 # don't publish a demo. To publish your own app, copy .github/workflows/examples/dist-to-branch.yml.
 
-name: Demo build and deploy
+name: Build and deploy demo
 
 on:
   push:
     branches: [development]
     paths:
       - apps/demo/**
-      - packages/**
-      - pnpm-lock.yaml
-      - .github/workflows/demo-build-deploy.yml
+      - .github/workflows/build-and-deploy-demo.yml
       - .github/workflows/build-and-publish.yml
   workflow_dispatch: {}
 
@@ -21,11 +19,11 @@ permissions:
   contents: write
 
 concurrency:
-  group: demo-build-deploy
+  group: build-and-deploy-demo
 
 jobs:
   publish:
-    if: github.repository == 'qld-gov-au/project-kit'
+    if: github.repository == 'qld-gov-au/matrix-cms'
     uses: ./.github/workflows/build-and-publish.yml
     with:
       app-dir: apps/demo

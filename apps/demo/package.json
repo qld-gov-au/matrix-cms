@@ -9,8 +9,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@project-kit/highcharts": "workspace:*",
-    "@project-kit/utils": "workspace:*",
+    "@matrix-cms/highcharts": "workspace:*",
+    "@matrix-cms/utils": "workspace:*",
     "vue": "^3.5.46"
   },
   "devDependencies": {

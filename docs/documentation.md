@@ -23,7 +23,7 @@
 
 ## Which pages are whose
 
-The pages that ship with Project Kit (Getting started, Keeping your project up to date, Documentation, Tests and Workflow examples) are updated with Project Kit. In your project, put project-specific docs in your own pages so updates don't conflict with them.
+The pages that ship with Matrix CMS (Getting started, Keeping your project up to date, Documentation, Tests and Workflow examples) are updated with Matrix CMS. In your project, put project-specific docs in your own pages so updates don't conflict with them.
 
 <!-- DOCS_NAV_FOOTER_START -->
 

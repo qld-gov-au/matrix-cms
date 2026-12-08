@@ -1,5 +1,5 @@
 {
-  "name": "@project-kit/highcharts",
+  "name": "@matrix-cms/highcharts",
   "version": "0.0.0",
   "private": true,
   "type": "module",

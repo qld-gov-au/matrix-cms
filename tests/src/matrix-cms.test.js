@@ -1,4 +1,4 @@
-// Standard Project Kit checks: the monorepo setup every project relies on.
+// Standard Matrix CMS checks: the monorepo setup every project relies on.
 // Add your own project's tests as new *.test.js files next to this one, or in your apps.
 
 import assert from "node:assert/strict";

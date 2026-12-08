@@ -1,7 +1,7 @@
 /**
- * Example demonstrating how to use the @project-kit/highcharts package
+ * Example demonstrating how to use the @matrix-cms/highcharts package
  */
-import { createChart, createChartManager, createResponsiveChart } from '@project-kit/highcharts';
+import { createChart, createChartManager, createResponsiveChart } from '@matrix-cms/highcharts';
 
 // ============================================================================
 // BASIC CHART CREATION

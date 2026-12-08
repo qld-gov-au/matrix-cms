@@ -1,4 +1,4 @@
-# Node Project Kit
+# Matrix CMS projects 
 
 > [!WARNING]
 > This is a prototype and is not production ready at this time.
@@ -31,23 +31,26 @@ pnpm dev       # run apps locally
 pnpm build     # build everything
 pnpm lint      # lint everything
 pnpm test      # run all tests
+pnpm scaffold  # create a Squiz component
 pnpm docs:nav  # add navigation links to docs pages
 ```
 
 ## Structure
 
-- `apps/*` — your project's applications (Project Kit has an example, `apps/demo`; see [Creating an app](docs/apps.md))
-- `packages/*` — shared packages (Project Kit has an example, `packages/utils`; see [Creating a package](docs/packages.md))
+- `apps/*` — your project's applications (Matrix CMS has an example, `apps/demo`; see [Creating an app](docs/apps.md))
+- `packages/*` — shared packages (Matrix CMS has an example, `packages/utils`; see [Creating a package](docs/packages.md))
 - `docs/` — documentation pages
 - `tests/` — standard tests and shared test helpers
 - `.github/workflows/examples/` — workflows to copy and adapt
 
 ## Documentation
 
-- [Getting started](docs/getting-started.md) — fork or template Project Kit, make the README your own
-- [Keeping your project up to date](docs/updating.md) — pull in Project Kit updates while keeping your README and `apps/`
+- [Getting started](docs/getting-started.md) — fork or template Matrix CMS, make the README your own
+- [Keeping your project up to date](docs/updating.md) — pull in Matrix CMS updates while keeping your README and `apps/`
 - [Documentation](docs/documentation.md) — adding docs pages
 - [Creating an app](docs/apps.md) — add an app with Vite and Turborepo, and how the demo is deployed
 - [Creating a package](docs/packages.md) — share code between apps
 - [Tests](docs/tests.md) — running tests, the standard checks and shared helpers
 - [Workflow examples](docs/workflow-examples.md) — publishing build output to a branch or another repository
+- [Deploying the demo to GitHub Pages](docs/deploy-to-github-pages.md) — setting up GitHub Pages for the demo app
+- [Highcharts](docs/highcharts.md) — the `@matrix-cms/highcharts` chart wrapper

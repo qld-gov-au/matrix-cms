@@ -8,7 +8,7 @@
 
 An app is something you run or deploy, such as a website. Apps live in `apps/`, one folder each. Turborepo finds every app automatically, so `pnpm dev`, `pnpm build` and `pnpm test` at the repository root include new apps with no extra setup.
 
-Project Kit includes an example app, [`apps/demo`](../apps/demo), built with the steps below. It's a small [Vue](https://vuejs.org/) app that uses the shared [`@project-kit/utils`](../packages/utils) package, and it's published to GitHub Pages so you can see it working.
+Matrix CMS includes an example app, [`apps/demo`](../apps/demo), built with the steps below. It's a small [Vue](https://vuejs.org/) app that uses the shared [`@matrix-cms/utils`](../packages/utils) package, and it's published to GitHub Pages so you can see it working.
 
 This guide creates an app called `web`. Replace `web` and `my-project` with your own names.
 
@@ -92,17 +92,17 @@ Then add files ending in `.test.js`, and `pnpm test` runs them too. `node --test
 
 ## 6. Use shared packages
 
-To use code from `packages/`, add it to the app's `package.json` with `workspace:*`, run `pnpm install`, then import it. The demo does this with `@project-kit/utils`:
+To use code from `packages/`, add it to the app's `package.json` with `workspace:*`, run `pnpm install`, then import it. The demo does this with `@matrix-cms/utils`:
 
 ```json
 "dependencies": {
-  "@project-kit/utils": "workspace:*"
+  "@matrix-cms/utils": "workspace:*"
 }
 ```
 
 ```vue
 <script setup>
-import { formatDate } from "@project-kit/utils";
+import { formatDate } from "@matrix-cms/utils";
 
 const today = formatDate(new Date());
 </script>
@@ -120,14 +120,14 @@ To publish the build output, copy a workflow from [Workflow examples](workflow-e
 
 ## How the demo is deployed
 
-[`.github/workflows/demo-build-deploy.yml`](../.github/workflows/demo-build-deploy.yml) runs when `apps/demo` (or anything it uses) changes on `main`. It:
+[`.github/workflows/build-and-deploy-demo.yml`](../.github/workflows/build-and-deploy-demo.yml) runs when a push to `development` changes `apps/demo/`, the demo workflow itself, or the reusable [`build-and-publish.yml`](../.github/workflows/build-and-publish.yml) workflow. It:
 
 1. builds `apps/demo`
 2. publishes `apps/demo/dist` to the `demo` branch.
 
 GitHub Pages serves that branch. To set this up once, go to **Settings → Pages**, choose **Deploy from a branch**, then pick the `demo` branch and the `/ (root)` folder.
 
-The workflow only runs in `qld-gov-au/project-kit`, so it does nothing in forks.
+The workflow only runs in `qld-gov-au/matrix-cms`, so it does nothing in forks.
 
 ## The demo app in your fork
 
@@ -136,7 +136,7 @@ Your fork starts with a copy of `apps/demo`. Everything in `apps/` belongs to yo
 - **delete it** once you have your own app (`rm -rf apps/demo`, then `pnpm install`), or
 - **keep it** as a reference.
 
-The [update steps](updating.md) keep your `apps/` folder as it is, so Project Kit updates won't bring the demo back or change your copy. `packages/utils` is shared tooling, so it stays and keeps getting updates.
+The [update steps](updating.md) keep your `apps/` folder as it is, so Matrix CMS updates won't bring the demo back or change your copy. `packages/utils` is shared tooling, so it stays and keeps getting updates.
 
 <!-- DOCS_NAV_FOOTER_START -->
 
