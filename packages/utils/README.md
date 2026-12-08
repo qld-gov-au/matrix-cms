@@ -13,9 +13,11 @@ Add it to your app's `package.json`, then run `pnpm install`:
 ```
 
 ```js
-import { formatDate } from "@matrix-cms/utils";
+import { formatDate, onDomReady, xssSafeContent } from "@matrix-cms/utils";
 
 formatDate(new Date(2026, 0, 31)); // "31 January 2026"
+xssSafeContent('<a title="x">'); // "&lt;a title=&quot;x&quot;&gt;"
+onDomReady(() => console.log("DOM ready"));
 ```
 
 ## Functions
@@ -23,6 +25,8 @@ formatDate(new Date(2026, 0, 31)); // "31 January 2026"
 | Function | Description |
 | --- | --- |
 | `formatDate(date)` | Formats a `Date` as a long Australian date, e.g. `31 January 2026`. |
+| `xssSafeContent(content)` | Escapes `&`, `<`, `>`, `"` and `'` so text is safe to insert into HTML content or quoted attributes. Returns `""` for `null` or `undefined`. |
+| `onDomReady(callback)` | Runs `callback` once the DOM is ready. Does nothing outside a browser. |
 
 ## Tests
 

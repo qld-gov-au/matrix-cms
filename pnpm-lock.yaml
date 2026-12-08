@@ -17,6 +17,9 @@ importers:
       '@matrix-cms/pattern-styles':
         specifier: workspace:*
         version: link:../../packages/pattern-styles
+      '@matrix-cms/utils':
+        specifier: workspace:*
+        version: link:../../packages/utils
     devDependencies:
       esbuild:
         specifier: ^0.21.0

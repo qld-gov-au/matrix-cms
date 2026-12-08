@@ -1,0 +1,38 @@
+{
+  "$schema": "http://localhost:3000/schemas/v1.json",
+  "name": "__component-name__",
+  "namespace": "matrix-cms-__component-name__",
+  "displayName": "__Component Name__",
+  "description": "A simple __component name__ component for displaying rich text content",
+  "version": "1.0.0",
+  "type": "edge",
+  "mainFunction": "main",
+  "icon": {
+    "id": "text_fields",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "FormattedText",
+            "title": "Content",
+            "description": "Rich text content to display",
+            "default": "Enter your text here",
+            "translatable": true,
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          }
+        }
+      }
+    }
+  ]
+}

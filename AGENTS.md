@@ -214,31 +214,22 @@ export function Demo() {
 
 ## Creating New Components
 
-1. **Create folder**
+1. **Scaffold it** from the repository root:
    ```bash
-   mkdir -p dxp/component-service/core/[component-name]/{js,css}
+   pnpm scaffold
+   # or skip the prompts:
+   pnpm scaffold --tier extended --name hero-banner
    ```
+   This copies `apps/component-library/scripts/template/` to `dxp/component-service/[core|extended]/[component-name]/` and fills in the name (`HeroBanner`, `hero-banner`). Components are discovered at build time, so there is nothing to register; the class exported from `main.js` must be the PascalCase folder name.
 
-2. **Add manifest.json** with DXP schema
+2. **Edit manifest.json** fields, `main.js`, `css/[name].scss`, `preview.html` and `README.md`. Import non-component helpers (such as `xssSafeContent`) from `@matrix-cms/utils`.
 
-3. **Add main.js** with both exports:
-   ```javascript
-   // DXP export
-   export default { async main() { } }
-
-   // Matrix-CMS export
-   export class ComponentName { }
-   ```
-
-4. **Add styles** in `css/[name].scss`
-
-5. **Add preview.html** for dev server
-
-6. **Build & verify**
+3. **Build & verify**
    ```bash
    cd apps/component-library
    pnpm build
    ```
+   Each component is bundled into `dist/components/[name]/` with its `manifest.json`, ready for DXP.
 
 ---
 
@@ -276,9 +267,9 @@ export function Demo() {
 
 ### Watch & Dev Server
 ```bash
-npm run dev
-# Dev server on http://localhost:4000
-# File watchers active - changes rebuild automatically
+pnpm dev
+# Dev server on http://localhost:4000 with component previews
+# File watchers active - changes rebuild and reload automatically
 ```
 
 ### Production Build

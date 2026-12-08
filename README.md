@@ -31,6 +31,7 @@ pnpm dev       # run apps locally
 pnpm build     # build everything
 pnpm lint      # lint everything
 pnpm test      # run all tests
+pnpm scaffold  # create a Squiz component
 pnpm docs:nav  # add navigation links to docs pages
 ```
 
@@ -51,3 +52,5 @@ pnpm docs:nav  # add navigation links to docs pages
 - [Creating a package](docs/packages.md) — share code between apps
 - [Tests](docs/tests.md) — running tests, the standard checks and shared helpers
 - [Workflow examples](docs/workflow-examples.md) — publishing build output to a branch or another repository
+- [Deploying the demo to GitHub Pages](docs/deploy-to-github-pages.md) — setting up GitHub Pages for the demo app
+- [Highcharts](docs/highcharts.md) — the `@matrix-cms/highcharts` chart wrapper

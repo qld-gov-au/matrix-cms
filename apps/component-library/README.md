@@ -7,26 +7,29 @@ A DXP Component Service library for Matrix CMS. This app contains reusable compo
 ```
 component-library/
 ├── dxp/
-│   ├── component-service/     # Individual components
-│   │   └── text-block/        # Example text block component
-│   │       ├── manifest.json  # Component metadata and config
-│   │       ├── main.js        # Component class definition
-│   │       ├── js/
-│   │       │   └── frontend.js
-│   │       ├── css/
-│   │       │   └── text-block.scss
-│   │       ├── preview.html   # Preview template
-│   │       └── example.data.json
-│   └── layouts/               # Layout templates
+│   └── component-service/
+│       ├── core/              # Core components
+│       │   └── [component-name]/
+│       │       ├── manifest.json      # DXP schema and field definitions
+│       │       ├── main.js            # DXP default export + Matrix CMS class
+│       │       ├── js/frontend.js     # Optional browser enhancements
+│       │       ├── css/[component-name].scss
+│       │       ├── main.test.js       # The component's own tests
+│       │       ├── preview.html
+│       │       ├── example.data.json
+│       │       └── README.md
+│       └── extended/          # Extended components, e.g. maps, search-filter
 ├── src/
-│   ├── scripts/
-│   │   └── main.js            # Main entry point for scripts
-│   └── styles/
-│       └── main.scss          # Main stylesheet (imports @matrix-cms/pattern-styles)
+│   ├── scripts/main.js        # Library entry: registers and exports every discovered component
+│   ├── styles/main.scss       # Library styles (imports @matrix-cms/pattern-styles)
+│   └── generated/             # Component imports written by each build (git-ignored)
 ├── dist/                      # Build output
 ├── scripts/
-│   ├── build.js              # Production build script
-│   └── dev.js                # Development server
+│   ├── build.js               # Production build
+│   ├── dev.js                 # Development server with component previews
+│   ├── library.js             # Component discovery and build
+│   ├── scaffold.js            # Component generator (pnpm scaffold)
+│   └── template/              # Template every new component is created from
 ├── package.json
 └── README.md
 ```
@@ -47,9 +50,11 @@ pnpm install
 pnpm dev
 ```
 
-This starts:
-- **Dev Server**: http://localhost:4000 with auto-reload on changes
-- **File Watchers**: Automatically rebuilds on changes to `src/` and `dxp/` directories
+This starts http://localhost:4000 (set `PORT` to change it), which:
+- Lists every component with a preview rendered by its DXP `main()` using `example.data.json`, plus links to its manifest and `preview.html`
+- Rebuilds and reloads the page when anything in `src/` or `dxp/` changes
+
+The server only listens on `127.0.0.1` and rejects requests addressed to other hosts. If it's running, a new component appears there as soon as it's scaffolded.
 
 ### Building for Production
 
@@ -59,128 +64,57 @@ pnpm build
 
 Outputs:
 - `dist/main.css` - Compiled and minified styles
-- `dist/main.js` - Bundled and minified scripts
-- `dist/components/` - Component manifests
+- `dist/main.js` - Bundled and minified scripts with every component class
+- `dist/components/[name]/` - One folder per DXP component: `manifest.json` and its bundled function entries (e.g. `main.js`), ready to deploy
 
 ## Creating a New Component
 
-Each component must have this structure:
+Run the scaffold from the repository root:
 
-```
-dxp/component-service/my-component/
-├── manifest.json         # Component metadata and configuration
-├── main.js               # Component class and logic
-├── preview.html          # Preview template
-├── example.data.json     # Sample data for previews
-├── js/
-│   └── frontend.js       # Browser-side enhancements (optional)
-├── css/
-│   └── my-component.scss # Component-specific styles
-└── README.md             # Component documentation
+```bash
+pnpm scaffold
 ```
 
-### Example: Creating a "Button" Component
+It asks:
 
-1. Create the directory:
-   ```bash
-   mkdir -p dxp/component-service/button/{js,css}
-   ```
+1. **Is it a component (Squiz component service)?** Only components can be scaffolded at the moment.
+2. **Is it core or extended?** Chooses `dxp/component-service/core/` or `dxp/component-service/extended/`.
+3. **What is the name?** A kebab-case name, e.g. `hero-banner`, which becomes the folder name.
 
-2. Create `manifest.json`:
-   ```json
-   {
-     "name": "button",
-     "label": "Button",
-     "description": "A clickable button component",
-     "attributes": {
-       "attributes": [
-         {
-           "name": "label",
-           "label": "Button Label",
-           "type": "text",
-           "required": true
-         },
-         {
-           "name": "variant",
-           "label": "Style Variant",
-           "type": "select",
-           "options": [
-             { "label": "Primary", "value": "primary" },
-             { "label": "Secondary", "value": "secondary" }
-           ],
-           "default": "primary"
-         }
-       ]
-     },
-     "scripts": ["js/frontend.js"],
-     "styles": ["css/button.scss"]
-   }
-   ```
+To skip the prompts:
 
-3. Create `main.js`:
-   ```javascript
-   export class Button {
-     constructor(element) {
-       this.element = element;
-       this.init();
-     }
+```bash
+pnpm scaffold --tier extended --name hero-banner
+```
 
-     init() {
-       console.log('Button initialized');
-     }
-   }
-   ```
+The scaffold copies [`scripts/template/`](scripts/template) and fills in the name: `__component-name__` → `hero-banner`, `__ComponentName__` → `HeroBanner`, `__Component Name__` → `Hero Banner` (including `css/hero-banner.scss` and the manifest's `name`, `namespace` and `displayName`). It doesn't depend on any existing component.
 
-4. Create `css/button.scss`:
-   ```scss
-   .button {
-     padding: $spacing-md $spacing-lg;
-     border: none;
-     border-radius: $border-radius-md;
-     cursor: pointer;
-     font-size: $font-size-base;
-     transition: $transition-base;
+Nothing needs registering: every build finds each component folder with a `manifest.json` and writes `src/generated/`, which `src/scripts/main.js` and `src/styles/main.scss` import. Deleting a component folder removes it from the next build. Each component's `main.js` must export a class named after the folder in PascalCase (e.g. `HeroBanner`).
 
-     &.button--primary {
-       background-color: $primary-color;
-       color: white;
-     }
+Names must be unique across `core` and `extended`, because each component builds to `dist/components/[name]/`. An existing empty or `.gitkeep`-only placeholder folder is replaced.
 
-     &.button--secondary {
-       background-color: $secondary-color;
-       color: white;
-     }
+Then:
 
-     &:hover {
-       @include shadow('lg');
-     }
-   }
-   ```
+1. Update the fields in `manifest.json` and the markup in `main.js`.
+2. Update the styles, `preview.html`, `example.data.json` and `README.md`.
+3. Run `pnpm build`.
 
-5. Create `preview.html`:
-   ```html
-   <!DOCTYPE html>
-   <html>
-   <head>
-     <link rel="stylesheet" href="../../src/styles/main.css">
-   </head>
-   <body>
-     <button class="button button--primary" data-component="button">
-       Click Me
-     </button>
-     <script src="../../src/scripts/main.js"></script>
-     <script src="main.js"></script>
-   </body>
-   </html>
-   ```
+### Testing
 
-6. Create `example.data.json`:
-   ```json
-   {
-     "label": "Click Me",
-     "variant": "primary"
-   }
-   ```
+Each component keeps its own tests in `main.test.js` inside its folder; the scaffold creates one that renders `example.data.json`, checks content is escaped and exercises the class. `pnpm test` runs every component's tests along with:
+
+- `scripts/components.test.js` — discovers every component (nothing is listed by name) and checks the contract: the manifest `name` matches the folder, `mainFunction` exists and renders `example.data.json`, `main.js` exports the PascalCase class, and the component has its own tests.
+- `scripts/scaffold.test.js` and `scripts/dev.test.js` — the scaffold, build and dev server, run against throwaway `*-fixture` libraries so they don't depend on any real component.
+
+### Shared helpers
+
+Put helpers that aren't specific to one component in [`@matrix-cms/utils`](../../packages/utils) and import them:
+
+```javascript
+import { onDomReady, xssSafeContent } from '@matrix-cms/utils';
+```
+
+The build bundles these imports into each component's DXP output, so deployed components don't need workspace packages. Always pass CMS content through `xssSafeContent`, and check enum values against their allowed values, before putting them in HTML.
 
 ## Available Styling Resources
 
@@ -206,14 +140,10 @@ For the complete list, see [Pattern Styles documentation](../../packages/pattern
 ## Building Components
 
 During build:
-1. SCSS files are compiled to CSS and minified
-2. JavaScript files are bundled with esbuild
-3. Component manifests are copied to `dist/components/`
-
-The build system automatically includes:
-- Scripts from `main.js` exports
-- Styles from imported SCSS files
-- Component manifests
+1. Components are discovered and `src/generated/` is written
+2. SCSS from `src/styles/main.scss` (including every component's styles) is compiled to `dist/main.css`
+3. `src/scripts/main.js` is bundled with esbuild to `dist/main.js`
+4. Every component in `dxp/component-service/core` and `extended` with a `manifest.json` is built to `dist/components/[name]/`: the manifest is copied, and each function `entry` is bundled with its imports
 
 ## Component Registry
 
@@ -223,10 +153,10 @@ The `ComponentRegistry` utility helps manage component instantiation:
 import { ComponentRegistry } from './src/scripts/main.js';
 
 // Get a component class
-const TextBlockClass = ComponentRegistry.get('text-block');
+const HeroBannerClass = ComponentRegistry.get('hero-banner');
 
 // Instantiate a component
-const instance = ComponentRegistry.instantiate(domElement, 'text-block');
+const instance = ComponentRegistry.instantiate(domElement, 'hero-banner');
 ```
 
 ## Tips

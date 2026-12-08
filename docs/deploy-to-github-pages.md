@@ -1,3 +1,9 @@
+<!-- DOCS_NAV_START -->
+
+[<- Back to Docs Index](../README.md)
+
+<!-- DOCS_NAV_END -->
+
 # Deploying Demo App to GitHub Pages
 
 Your demo app is already configured for GitHub Pages deployment. Here's what you need to do to get it live.
@@ -178,3 +184,9 @@ Your chart and all features will be live and interactive!
 - Main docs: `docs/apps.md` - Full app deployment guide
 - Workflow examples: `docs/workflow-examples.md` - Other deployment options
 - Vite docs: https://vite.dev/guide/static-deploy.html#github-pages
+
+<!-- DOCS_NAV_FOOTER_START -->
+
+[<- Back to Docs Index](../README.md)
+
+<!-- DOCS_NAV_FOOTER_END -->

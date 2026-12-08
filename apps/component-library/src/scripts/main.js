@@ -1,7 +1,9 @@
 // Main JavaScript entry point - exports component classes and utilities
 
-// Import component classes
-import { TextBlock } from '../../dxp/component-service/core/text-block/main.js';
+// Every component in dxp/component-service, generated at build time
+import { components } from '../generated/components.js';
+
+export * from '../generated/components.js';
 
 // Shared utilities
 export const ComponentRegistry = {
@@ -26,10 +28,9 @@ export const ComponentRegistry = {
 };
 
 // Auto-register components
-ComponentRegistry.register('text-block', TextBlock);
-
-// Export component classes
-export { TextBlock };
+for (const [name, ComponentClass] of Object.entries(components)) {
+  ComponentRegistry.register(name, ComponentClass);
+}
 
 // Log initialization
 console.log('Matrix CMS Component Library loaded');

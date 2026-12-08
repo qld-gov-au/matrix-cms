@@ -8,10 +8,12 @@
     "build": "node scripts/build.js",
     "dev": "node scripts/dev.js",
     "lint": "eslint . --ext .js",
-    "test": "echo \"No tests yet\""
+    "scaffold": "node scripts/scaffold.js",
+    "test": "node --test"
   },
   "dependencies": {
-    "@matrix-cms/pattern-styles": "workspace:*"
+    "@matrix-cms/pattern-styles": "workspace:*",
+    "@matrix-cms/utils": "workspace:*"
   },
   "devDependencies": {
     "esbuild": "^0.21.0",

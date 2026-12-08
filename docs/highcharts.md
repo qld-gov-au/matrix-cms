@@ -1,3 +1,9 @@
+<!-- DOCS_NAV_START -->
+
+[<- Back to Docs Index](../README.md)
+
+<!-- DOCS_NAV_END -->
+
 # Highcharts Package
 
 A reusable, vanilla JavaScript wrapper for Highcharts that provides easy chart creation and management across your applications.
@@ -517,3 +523,9 @@ const License = Highcharts.License;
 - Always call `destroy()` on charts when they are no longer needed to prevent memory leaks
 - The package is framework-agnostic but works best when integrated with your framework's lifecycle hooks
 - All Highcharts licensing applies to this package
+
+<!-- DOCS_NAV_FOOTER_START -->
+
+[<- Back to Docs Index](../README.md)
+
+<!-- DOCS_NAV_FOOTER_END -->
