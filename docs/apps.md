@@ -120,7 +120,7 @@ To publish the build output, copy a workflow from [Workflow examples](workflow-e
 
 ## How the demo is deployed
 
-[`.github/workflows/build-and-deploy-demo.yml`](../.github/workflows/build-and-deploy-demo.yml) runs when `apps/demo` changes on `main`. It:
+[`.github/workflows/build-and-deploy-demo.yml`](../.github/workflows/build-and-deploy-demo.yml) runs when a push to `development` changes `apps/demo/`, the demo workflow itself, or the reusable [`build-and-publish.yml`](../.github/workflows/build-and-publish.yml) workflow. It:
 
 1. builds `apps/demo`
 2. publishes `apps/demo/dist` to the `demo` branch.

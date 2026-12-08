@@ -11,6 +11,8 @@ on:
     branches: [development]
     paths:
       - apps/demo/**
+      - .github/workflows/build-and-deploy-demo.yml
+      - .github/workflows/build-and-publish.yml
   workflow_dispatch: {}
 
 permissions:

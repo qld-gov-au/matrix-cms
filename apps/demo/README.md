@@ -24,4 +24,4 @@ pnpm --filter @matrix-cms/demo preview  # serve the build locally
 
 ## Deployment
 
-Changes to `main` are built and published to the `demo` branch by [`build-and-deploy-demo.yml`](../../.github/workflows/build-and-deploy-demo.yml), and served by GitHub Pages. See [How the demo is deployed](../../docs/apps.md#how-the-demo-is-deployed).
+When the demo or either of its workflow files changes on `development`, [`build-and-deploy-demo.yml`](../../.github/workflows/build-and-deploy-demo.yml) builds and publishes the demo to the `demo` branch for GitHub Pages. See [How the demo is deployed](../../docs/apps.md#how-the-demo-is-deployed).
