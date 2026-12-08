@@ -289,26 +289,3 @@ pnpm build
 ```
 
 ---
-
-## Best Practices
-
-✅ **Always include both exports** - DXP default + Matrix-CMS named  
-✅ **Use XSS-safe sanitization** for user content  
-✅ **Keep components focused** - single responsibility  
-✅ **Document field requirements** in README  
-✅ **Test in both contexts** - DXP preview + matrix-cms app  
-✅ **Use pattern-styles** for consistent design tokens  
-✅ **Add example.data.json** for testing  
-✅ **Version components properly** in manifest  
-
----
-
-## Status
-
-✅ Text-block component implemented and tested  
-✅ Build system ready for new components  
-✅ Dev server active with file watchers  
-✅ Zero deprecation warnings  
-✅ Ready for Squiz DXP and matrix-cms deployment  
-
-**Next**: Create additional components using text-block as template.
