@@ -9,7 +9,6 @@ import { createChart, createChartManager, createResponsiveChart } from '@matrix-
 
 export function exampleBasicLineChart() {
   const container = document.getElementById('line-chart');
-  
   return createChart(container, {
     type: 'line',
     title: 'Monthly Sales',

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Matrix-CMS supports **hybrid components** that deploy to both **Squiz DXP** and **matrix-cms apps** from a single codebase.
+This repository supports **hybrid components** that deploy to both **Squiz DXP** and **matrix-cms apps** from a single codebase.
 
 ---
 
