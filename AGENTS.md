@@ -9,7 +9,7 @@ This repository supports **hybrid components** that deploy to both **Squiz DXP**
 ## Component Structure
 
 ```
-dxp/component-service/core/[component-name]/
+component-service/dxp/lib/core/[component-name]/
 ├── manifest.json              # DXP schema & field definitions
 ├── main.js                    # Hybrid exports (DXP + Matrix-CMS)
 ├── js/frontend.js            # Optional: browser enhancements
@@ -220,13 +220,13 @@ export function Demo() {
    # or skip the prompts:
    pnpm scaffold --tier extended --name hero-banner
    ```
-   This copies `apps/component-library/scripts/template/` to `dxp/component-service/[core|extended]/[component-name]/` and fills in the name (`HeroBanner`, `hero-banner`). Components are discovered at build time, so there is nothing to register; the class exported from `main.js` must be the PascalCase folder name.
+   This copies `component-service/scripts/template/` to `component-service/dxp/lib/[core|extended]/[component-name]/` and fills in the name (`HeroBanner`, `hero-banner`). Components are discovered at build time, so there is nothing to register; the class exported from `main.js` must be the PascalCase folder name.
 
 2. **Edit manifest.json** fields, `main.js`, `css/[name].scss`, `preview.html` and `README.md`. Import non-component helpers (such as `xssSafeContent`) from `@matrix-cms/utils`.
 
 3. **Build & verify**
    ```bash
-   cd apps/component-library
+   cd component-service
    pnpm build
    ```
    Each component is bundled into `dist/components/[name]/` with its `manifest.json`, ready for DXP.
@@ -267,8 +267,8 @@ export function Demo() {
 
 ### Watch & Dev Server
 ```bash
-pnpm dev
-# Dev server on http://localhost:4000 with component previews
+pnpm --filter ./component-service dev
+# Squiz dev UI on http://localhost:3300; renderer on http://localhost:5555
 # File watchers active - changes rebuild and reload automatically
 ```
 

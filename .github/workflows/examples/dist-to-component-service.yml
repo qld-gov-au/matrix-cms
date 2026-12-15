@@ -27,7 +27,8 @@ jobs:
   deploy:
     uses: ./.github/workflows/build-and-publish.yml
     with:
-      app-dir: apps/component
+      app-dir: component-service
+      dist-dir: component-service/dist/components/data-visualisations
       component-environment: component-service
     secrets:
       SQUIZ_DXP_API_TOKEN: ${{ secrets.SQUIZ_DXP_API_TOKEN }}

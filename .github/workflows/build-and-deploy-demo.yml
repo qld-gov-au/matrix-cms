@@ -1,4 +1,4 @@
-# Builds the demo app (apps/demo) and publishes its build output to the `demo` branch,
+# Builds the demo app (patterns/vue-chart) and publishes its output to the `demo` branch,
 # which GitHub Pages serves. See docs/apps.md.
 #
 # Only runs in qld-gov-au/matrix-cms, so forks that inherit this file through updates
@@ -10,7 +10,7 @@ on:
   push:
     branches: [development]
     paths:
-      - apps/demo/**
+      - patterns/vue-chart/**
       - .github/workflows/build-and-deploy-demo.yml
       - .github/workflows/build-and-publish.yml
   workflow_dispatch: {}
@@ -26,7 +26,7 @@ jobs:
     if: github.repository == 'qld-gov-au/matrix-cms'
     uses: ./.github/workflows/build-and-publish.yml
     with:
-      app-dir: apps/demo
+      app-dir: patterns/vue-chart
       target-branch: demo
       commit-message: 'demo: built from ${{ github.sha }}'
     secrets:

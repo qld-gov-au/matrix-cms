@@ -1,6 +1,6 @@
 // Main JavaScript entry point - exports component classes and utilities
 
-// Every component in dxp/component-service, generated at build time
+// Every component in dxp/lib, generated at build time
 import { components } from '../generated/components.js';
 
 export * from '../generated/components.js';

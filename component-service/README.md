@@ -5,9 +5,9 @@ A DXP Component Service library for Matrix CMS. This app contains reusable compo
 ## Project Structure
 
 ```
-components/
+component-service/
 ├── dxp/
-│   └── component-service/
+│   └── lib/
 │       ├── core/              # Core components
 │       │   └── [component-name]/
 │       │       ├── manifest.json      # DXP schema and field definitions
@@ -49,14 +49,14 @@ pnpm install
 From the repository root:
 
 ```bash
-pnpm --filter ./components dev
+pnpm --filter ./component-service dev
 ```
 
 Open [Squiz dev UI](http://localhost:3300) to edit fields and preview components. [Squiz's edge renderer](http://localhost:5555) also lists direct preview links and serves the manifest schema. No DXP login is needed. The CLI watches the built output while the package rebuilds on `src/scripts`, `src/styles` or `dxp` changes. Use this preview on a trusted local network only.
 
-Root `pnpm dev` runs this task alongside the independent [patterns Vite app](../patterns/README.md). Neither task starts or depends on the other, and Turbo keeps the other task running if one fails.
+Root `pnpm dev` runs this task alongside independent [patterns apps](../patterns/README.md). Neither the Squiz preview nor the Vue chart demo starts or depends on the other, and Turbo keeps the other task running if one fails.
 
-Copy [`.env.example`](.env.example) to `components/.env` for optional preview settings. If the default UI port is taken, change `DXP_UI_PORT` there or run `DXP_UI_PORT=3400 pnpm dev` from the root. Squiz also uses the next port for live reload, and the renderer stays on `5555`. Variables intended for component code must be declared in that component's `environment` manifest array and are available through the runtime's `info.env`. They do not configure the patterns app. Restart component dev after changing `.env`.
+Copy [`.env.example`](.env.example) to `component-service/.env` for optional preview settings. If the default UI port is taken, change `DXP_UI_PORT` there or run `DXP_UI_PORT=3400 pnpm dev` from the root. Squiz also uses the next port for live reload, and the renderer stays on `5555`. Variables intended for component code must be declared in that component's `environment` manifest array and are available through the runtime's `info.env`. They do not configure patterns apps. Restart component dev after changing `.env`.
 
 ### Building for Production
 
@@ -80,7 +80,7 @@ pnpm scaffold
 It asks:
 
 1. **Is it a component (Squiz component service)?** Only components can be scaffolded at the moment.
-2. **Is it core or extended?** Chooses `dxp/component-service/core/` or `dxp/component-service/extended/`.
+2. **Is it core or extended?** Chooses `dxp/lib/core/` or `dxp/lib/extended/`.
 3. **What is the name?** A kebab-case name, e.g. `hero-banner`, which becomes the folder name.
 
 To skip the prompts:
@@ -145,7 +145,7 @@ During build:
 1. Components are discovered and `src/generated/` is written
 2. SCSS from `src/styles/main.scss` (including every component's styles) is compiled to `dist/main.css`
 3. `src/scripts/main.js` is bundled with esbuild to `dist/main.js`
-4. Every component in `dxp/component-service/core` and `extended` with a `manifest.json` is built to `dist/components/[name]/`: each function entry is bundled, and the build copies files referenced by `previews` and `output.staticFiles`. At the component root, `library.css` and `library.js` refer to the generated shared bundles rather than source files.
+4. Every component in `dxp/lib/core` and `dxp/lib/extended` with a `manifest.json` is built to `dist/components/[name]/`: each function entry is bundled, and the build copies files referenced by `previews` and `output.staticFiles`. At the component root, `library.css` and `library.js` refer to the generated shared bundles rather than source files.
 5. In `preview.html`, Squiz fills `[component://output]` with the actual render and `[component://static-header]` / `[component://static-footer]` with the assets declared by the function.
 
 ## Component Registry
@@ -173,7 +173,7 @@ const instance = ComponentRegistry.instantiate(domElement, 'hero-banner');
 ## Troubleshooting
 
 ### Dev server won't start
-- Check that ports 3300, 3301 and 5555 are available (or configure a different UI port and leave its next port free). If your existing `components/.env` sets `DXP_UI_PORT=3000`, remove or update that setting.
+- Check that ports 3300, 3301 and 5555 are available (or configure a different UI port and leave its next port free).
 - Ensure Node.js 24.22.1 or later is installed.
 - Try deleting `node_modules` and running `pnpm install` again
 

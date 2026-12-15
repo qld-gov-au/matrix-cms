@@ -10,7 +10,7 @@ test('build discovers components in every tier and drops deleted ones', async (t
   const root = tempLibrary(t);
   createComponent({ libraryRoot: root, tier: 'core', name: 'core-fixture' });
   createComponent({ libraryRoot: root, tier: 'extended', name: 'extended-fixture' });
-  fs.appendFileSync(path.join(root, 'dxp/component-service/extended/extended-fixture/css/extended-fixture.scss'), '\n.extended-fixture-test { color: red; }\n');
+  fs.appendFileSync(path.join(root, 'dxp/lib/extended/extended-fixture/css/extended-fixture.scss'), '\n.extended-fixture-test { color: red; }\n');
   await buildLibrary({ libraryRoot: root });
 
   const library = await import(`${path.join(root, 'dist/main.js')}?v=1`);
@@ -33,7 +33,7 @@ test('build discovers components in every tier and drops deleted ones', async (t
     assert.match(asset, /extended-fixture/);
   }
 
-  fs.rmSync(path.join(root, 'dxp/component-service/core/core-fixture'), { recursive: true });
+  fs.rmSync(path.join(root, 'dxp/lib/core/core-fixture'), { recursive: true });
   await buildLibrary({ libraryRoot: root });
   assert.deepEqual(fs.readdirSync(path.join(root, 'dist/components')), ['extended-fixture']);
   assert.doesNotMatch(fs.readFileSync(path.join(root, 'dist/main.js'), 'utf8'), /core-fixture/);
@@ -42,7 +42,7 @@ test('build discovers components in every tier and drops deleted ones', async (t
 test('build rejects the same name in core and extended', async (t) => {
   const root = tempLibrary(t);
   createComponent({ libraryRoot: root, tier: 'core', name: 'card' });
-  fs.cpSync(path.join(root, 'dxp/component-service/core/card'), path.join(root, 'dxp/component-service/extended/card'), { recursive: true });
+  fs.cpSync(path.join(root, 'dxp/lib/core/card'), path.join(root, 'dxp/lib/extended/card'), { recursive: true });
 
   await assert.rejects(buildLibrary({ libraryRoot: root }), /"card" exists in both core and extended/);
 });

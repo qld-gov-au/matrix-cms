@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
 <template>
   <p>
     An example app built with Vue, Vite and Turborepo. Edit
-    <code>apps/demo/src/App.vue</code> and save to see it update.
+    <code>patterns/vue-chart/src/App.vue</code> and save to see it update.
   </p>
   <p>Today is {{ today }}, formatted by the shared <code>@matrix-cms/utils</code> package.</p>
 

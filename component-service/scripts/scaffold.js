@@ -86,7 +86,7 @@ function copyTemplate(sourceDir, targetDir, names, created) {
   }
 }
 
-/** Creates dxp/component-service/<tier>/<name> from scripts/template/. */
+/** Creates dxp/lib/<tier>/<name> from scripts/template/. */
 export function createComponent({ libraryRoot = defaultLibraryRoot, tier, name, templateDir = TEMPLATE_DIR }) {
   const error = validateComponent({ libraryRoot, tier, name });
   if (error) throw new Error(error);

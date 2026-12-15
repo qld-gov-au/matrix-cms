@@ -26,11 +26,14 @@ test("every `turbo run` script has a matching task in turbo.json", () => {
   }
 });
 
-test("pnpm-workspace.yaml includes components, patterns, packages and tests", () => {
+test("pnpm-workspace.yaml includes the component service, nested patterns, packages and tests", () => {
   const globs = workspaceGlobs();
-  for (const glob of ["components", "patterns", "packages/*", "tests"]) {
+  for (const glob of ["component-service", "patterns/*", "packages/*", "tests"]) {
     assert.ok(globs.includes(glob), `pnpm-workspace.yaml should list "${glob}"`);
   }
+  const packages = new Set(workspacePackages().map(({ dir }) => dir));
+  assert.ok(packages.has("component-service"), "the component service must be a workspace package");
+  assert.ok(packages.has("patterns/vue-chart"), "the Vue chart demo must be a workspace package");
 });
 
 test("pnpm-lock.yaml is committed", () => {

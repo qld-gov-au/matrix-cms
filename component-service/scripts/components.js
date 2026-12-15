@@ -9,7 +9,7 @@ export function pascalCase(name) {
 }
 
 export function componentServiceDir(libraryRoot) {
-  return path.join(libraryRoot, 'dxp', 'component-service');
+  return path.join(libraryRoot, 'dxp', 'lib');
 }
 
 export function findComponents(libraryRoot) {

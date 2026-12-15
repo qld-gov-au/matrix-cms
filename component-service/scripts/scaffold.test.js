@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { createComponent, runCli } from './scaffold.js';
 import { tempLibrary } from './temp-library.js';
 
-const serviceDir = 'dxp/component-service';
+const serviceDir = 'dxp/lib';
 
 const read = (root, file) => fs.readFileSync(path.join(root, file), 'utf8');
 

@@ -14,7 +14,7 @@
 To add your own tests, either add `*.test.js` files to `tests/src/`, or give an app its own tests:
 
 ```jsonc
-// patterns/package.json
+// patterns/vue-chart/package.json
 {
   "scripts": { "test": "node --test" },
   "devDependencies": { "@matrix-cms/tests": "workspace:*" }
@@ -22,13 +22,13 @@ To add your own tests, either add `*.test.js` files to `tests/src/`, or give an 
 ```
 
 ```js
-// patterns/src/web.test.js
+// patterns/vue-chart/src/web.test.js
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readJson } from "@matrix-cms/tests/helpers";
 
 test("web app is private", () => {
-  assert.equal(readJson("patterns/package.json").private, true);
+  assert.equal(readJson("patterns/vue-chart/package.json").private, true);
 });
 ```
 

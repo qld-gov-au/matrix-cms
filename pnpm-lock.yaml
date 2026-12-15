@@ -12,7 +12,7 @@ importers:
         specifier: ^2.0.0
         version: 2.10.7
 
-  components:
+  component-service:
     dependencies:
       '@matrix-cms/pattern-styles':
         specifier: workspace:*
@@ -31,6 +31,8 @@ importers:
         specifier: ^1.70.0
         version: 1.108.2
 
+  packages/design-tokens: {}
+
   packages/highcharts:
     dependencies:
       highcharts:
@@ -41,14 +43,14 @@ importers:
 
   packages/utils: {}
 
-  patterns:
+  patterns/vue-chart:
     dependencies:
       '@matrix-cms/highcharts':
         specifier: workspace:*
-        version: link:../packages/highcharts
+        version: link:../../packages/highcharts
       '@matrix-cms/utils':
         specifier: workspace:*
-        version: link:../packages/utils
+        version: link:../../packages/utils
       vue:
         specifier: ^3.5.46
         version: 3.5.46

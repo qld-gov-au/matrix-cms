@@ -22,11 +22,11 @@ A simple, flexible component for displaying text content.
 
 ## Squiz preview
 
-Run `pnpm --filter ./components dev` from the repository root and open
+Run `pnpm --filter ./component-service dev` from the repository root and open
 `http://localhost:3300`. The default preview uses `example.data.json` and
 inserts the render into `preview.html`.
 
-For local fixtures, set `IS_LOCAL=true` in `components/.env`. The manifest
+For local fixtures, set `IS_LOCAL=true` in `component-service/.env`. The manifest
 declares it as optional; DXP renderers can opt in by checking
 `info?.env?.IS_LOCAL === 'true'` in the second argument to `main`.
 

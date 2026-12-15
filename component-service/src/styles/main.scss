@@ -4,5 +4,5 @@
 
 @use 'pattern-styles/scss/main.scss' as *;
 
-// Every component's css/[name].scss, generated from dxp/component-service at build time
+// Every component's css/[name].scss, generated from dxp/lib at build time
 @import '../generated/components';

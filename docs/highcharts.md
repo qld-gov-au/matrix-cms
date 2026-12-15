@@ -403,7 +403,7 @@ const chart = createChart(document.getElementById('chart'), {
 ## Working Examples
 
 The demo app includes comprehensive, working examples. See:
-- File: [`patterns/src/highcharts-examples.js`](../patterns/src/highcharts-examples.js)
+- File: [`patterns/vue-chart/src/highcharts-examples.js`](../patterns/vue-chart/src/highcharts-examples.js)
 
 Examples demonstrate:
 1. Basic line charts

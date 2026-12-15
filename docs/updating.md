@@ -29,8 +29,8 @@ git switch -c update/matrix-cms origin/main
 # 2. Merge Matrix CMS, but stop before committing
 git merge --no-ff --no-commit upstream/main
 
-# 3. Keep your own README, components/ and patterns/ (this also resolves any conflicts in them)
-git restore --source=origin/main --staged --worktree -- README.md components patterns
+# 3. Keep your own README, component-service/ and patterns/ (this also resolves any conflicts in them)
+git restore --source=origin/main --staged --worktree -- README.md component-service patterns
 
 # 4. Resolve any other conflicts, then stage them: git add <file>
 #    Review exactly what you are taking from Matrix CMS:
@@ -54,7 +54,7 @@ What the steps are doing:
 
 - Step 2 often prints `CONFLICT` for `README.md`. That's expected; step 3 fixes it.
 - **`--no-commit`** pauses the merge. Without it, Git would commit straight away and take Matrix CMS's README.
-- **`git restore … README.md components patterns`** puts back your versions of the files you own. This also keeps your existing component tooling and patterns configuration. Review upstream changes to those folders separately and bring across any tooling updates you want.
+- **`git restore … README.md component-service patterns`** puts back your versions of the files you own. This also keeps your existing component tooling and patterns configuration. Review upstream changes to those folders separately and bring across any tooling updates you want.
 - If `pnpm test` says a docs page isn't linked from `README.md`, Matrix CMS added a new page: add it to your Documentation list.
 - **Create a merge commit** (not squash or rebase) records which Matrix CMS changes you've taken. Next time, Git only brings in newer changes.
 
