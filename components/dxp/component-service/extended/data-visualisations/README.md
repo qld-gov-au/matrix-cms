@@ -1,4 +1,4 @@
-# Example Only Component
+# Data Visualisations Component
 
 A simple, flexible component for displaying text content.
 
@@ -22,6 +22,6 @@ A simple, flexible component for displaying text content.
 
 ## Styling
 
-The component uses the `.example-only` class.
+The component uses the `.data-visualisations` class.
 
 You can override styles in your theme.

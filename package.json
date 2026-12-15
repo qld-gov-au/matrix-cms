@@ -4,10 +4,10 @@
   "packageManager": "pnpm@10.5.2",
   "scripts": {
     "build": "turbo run build",
-    "dev": "turbo run dev",
+    "dev": "turbo run dev --continue=dependencies-successful",
     "lint": "turbo run lint",
     "test": "turbo run test",
-    "scaffold": "node apps/component-library/scripts/scaffold.js",
+    "scaffold": "node components/scripts/scaffold.js",
     "docs:nav": "node docs/utils/sync-docs-nav.mjs"
   },
   "devDependencies": {

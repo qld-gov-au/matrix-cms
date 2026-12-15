@@ -4,7 +4,7 @@ import { onDomReady, xssSafeContent } from '@matrix-cms/utils';
 export default {
   async main({ content = '' }) {
     return `
-      <div class="example-only">
+      <div class="__component-name__">
         <p>${xssSafeContent(content)}</p>
       </div>
     `;
@@ -12,7 +12,7 @@ export default {
 };
 
 // Matrix-CMS Export - for internal app usage
-export class ExampleOnly {
+export class __ComponentName__ {
   constructor(element, options = {}) {
     this.element = element;
     this.options = options;
@@ -21,7 +21,7 @@ export class ExampleOnly {
   }
 
   init() {
-    console.log('ExampleOnly component initialized', { content: this.content });
+    console.log('__ComponentName__ component initialized', { content: this.content });
     this.setupEventListeners();
   }
 
@@ -32,7 +32,7 @@ export class ExampleOnly {
 
   destroy() {
     // Cleanup when component is removed
-    console.log('ExampleOnly component destroyed');
+    console.log('__ComponentName__ component destroyed');
   }
 
   setContent(content) {
@@ -46,12 +46,12 @@ export class ExampleOnly {
   }
 }
 
-// Auto-initialization for all example-only components on page (browser only)
-function initExampleOnlys() {
-  const elements = document.querySelectorAll('[data-component="example-only"]');
-  elements.forEach(el => new ExampleOnly(el, {
+// Auto-initialization for all __component-name__ components on page (browser only)
+function init__ComponentName__s() {
+  const elements = document.querySelectorAll('[data-component="__component-name__"]');
+  elements.forEach(el => new __ComponentName__(el, {
     content: el.textContent
   }));
 }
 
-onDomReady(initExampleOnlys);
+onDomReady(init__ComponentName__s);

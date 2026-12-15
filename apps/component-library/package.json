@@ -17,7 +17,8 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "sass": "^1.70.0"
+    "sass": "^1.70.0",
+    "@squiz/dxp-cli-next": "^5.37.0"
   },
   "keywords": [
     "dxp",

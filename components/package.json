@@ -1,0 +1,28 @@
+{
+  "name": "@matrix-cms/component-library",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DXP Component Library for Matrix CMS",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/preview.js",
+    "lint": "eslint . --ext .js",
+    "scaffold": "node scripts/scaffold.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@matrix-cms/pattern-styles": "workspace:*",
+    "@matrix-cms/utils": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "sass": "^1.70.0",
+    "@squiz/dxp-cli-next": "^5.37.0"
+  },
+  "keywords": [
+    "dxp",
+    "component",
+    "matrix-cms"
+  ]
+}

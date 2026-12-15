@@ -9,6 +9,11 @@
       "cache": false,
       "persistent": true
     },
+    "@matrix-cms/component-library#dev": {
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": ["DXP_UI_PORT"]
+    },
     "lint": {
       "dependsOn": ["^lint"]
     },

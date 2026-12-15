@@ -1,14 +1,14 @@
 // Frontend JS - runs in browser after component is loaded
-// Minimal frontend interactions for the example only
+// Minimal frontend interactions for the data visualisations
 
 (function() {
   'use strict';
 
   // Any client-side enhancements can go here
-  console.log('ExampleOnly frontend script loaded');
+  console.log('DataVisualisations frontend script loaded');
 
   // Example: add click interaction or animation
-  window.ExampleOnlyEnhance = function(element) {
+  window.DataVisualisationsEnhance = function(element) {
     // Add any frontend enhancements
   };
 })();

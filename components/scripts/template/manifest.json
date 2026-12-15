@@ -1,0 +1,58 @@
+{
+  "$schema": "http://localhost:5555/schemas/v1.json",
+  "name": "__component-name__",
+  "namespace": "matrix-cms-__component-name__",
+  "displayName": "__Component Name__",
+  "description": "A simple __component name__ component for displaying rich text content",
+  "version": "1.0.0",
+  "type": "edge",
+  "mainFunction": "main",
+  "icon": {
+    "id": "text_fields",
+    "color": {
+      "type": "enum",
+      "value": "blue"
+    }
+  },
+  "functions": [
+    {
+      "name": "main",
+      "entry": "main.js",
+      "input": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "content": {
+            "type": "FormattedText",
+            "title": "Content",
+            "description": "Rich text content to display",
+            "default": "Enter your text here",
+            "translatable": true,
+            "ui:metadata": {
+              "inlineEditable": true
+            }
+          }
+        }
+      },
+      "output": {
+        "responseType": "html",
+        "staticFiles": [
+          { "location": "header", "file": { "type": "css", "filepath": "library.css" } },
+          { "location": "footer", "file": { "type": "js", "module": "module", "filepath": "library.js" } }
+        ]
+      }
+    }
+  ],
+  "staticFiles": { "locationRoot": "./" },
+  "environment": [{ "name": "IS_LOCAL", "required": false }],
+  "previews": {
+    "default": {
+      "functionData": {
+        "main": {
+          "inputData": { "type": "file", "path": "example.data.json" },
+          "wrapper": { "path": "preview.html" }
+        }
+      }
+    }
+  }
+}

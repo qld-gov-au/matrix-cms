@@ -31,7 +31,7 @@ Your demo app is already configured for GitHub Pages deployment. Here's what you
 The workflow file `.github/workflows/build-and-deploy-demo.yml` automatically runs when you:
 
 - Push changes to `development` that affect:
-  - `apps/demo/`
+  - `patterns/`
   - `.github/workflows/build-and-deploy-demo.yml`
   - `.github/workflows/build-and-publish.yml`
 
@@ -60,9 +60,9 @@ You can find this URL in:
 The workflow (`.github/workflows/build-and-deploy-demo.yml`):
 
 1. **Triggered on**: Push to `development` with changes to the demo or its workflows
-2. **Builds**: Runs `pnpm build --filter=./apps/demo`
+2. **Builds**: Runs `pnpm build --filter=./patterns`
 3. **Creates demo branch**: If it doesn't exist
-4. **Publishes**: Pushes build output (`apps/demo/dist`) to `demo` branch
+4. **Publishes**: Pushes build output (`patterns/dist`) to `demo` branch
 5. **GitHub Pages**: Automatically serves the `demo` branch
 
 ## Configuration Already in Place
@@ -99,7 +99,7 @@ If this is your first time deploying:
 
 ### Workflow doesn't run automatically
 - Check that you pushed to `development`
-- Verify the push changed `apps/demo/` or one of the two workflow files listed above
+- Verify the push changed `patterns/` or one of the two workflow files listed above
 - If the workflow is on the default branch, you can also trigger it manually from the **Actions** tab
 
 ### Pages still shows "No deployments yet"
@@ -149,7 +149,7 @@ The workflow automatically runs when:
 ```
 - Branch: development
 - Files changed:
-  - apps/demo/**
+  - patterns/**
   - .github/workflows/build-and-deploy-demo.yml
   - .github/workflows/build-and-publish.yml
 ```
