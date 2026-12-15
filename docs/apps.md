@@ -6,37 +6,35 @@
 
 # Creating an app
 
-An app is something you run or deploy, such as a website. Apps live in `apps/`, one folder each. Turborepo finds every app automatically, so `pnpm dev`, `pnpm build` and `pnpm test` at the repository root include new apps with no extra setup.
+An app is something you run or deploy, such as a website. The workspace includes a single app package at [`patterns/`](../patterns/). Turborepo discovers it from `pnpm-workspace.yaml`. It has its own Vite process, separate from the Squiz preview in `components/`.
 
-Matrix CMS includes an example app, [`apps/demo`](../apps/demo), built with the steps below. It's a small [Vue](https://vuejs.org/) app that uses the shared [`@matrix-cms/utils`](../packages/utils) package, and it's published to GitHub Pages so you can see it working.
-
-This guide creates an app called `web`. Replace `web` and `my-project` with your own names.
+The existing patterns app is a small [Vue](https://vuejs.org/) app that uses the shared [`@matrix-cms/utils`](../packages/utils) package. Adapt it in your fork, or use the steps below if you are replacing it.
 
 ## 1. Create the app
 
-From the repository root:
+If starting over, first move the existing `patterns/` out of the way, then run this from the repository root:
 
 ```bash
-pnpm create vite@latest apps/web --template vue --no-interactive
+pnpm create vite@latest patterns --template vue --no-interactive
 ```
 
 This creates a [Vite](https://vite.dev/) app using Vue. For something else, change the template, for example `--template react`, or `--template vanilla` for plain JavaScript with no framework. Run it without `--template` and `--no-interactive` to pick one from a list.
 
-Your page goes in `src/App.vue`. See [`apps/demo/src/App.vue`](../apps/demo/src/App.vue) for a short example.
+Your page goes in `src/App.vue`. See [`patterns/src/App.vue`](../patterns/src/App.vue) for a short example.
 
 ## 2. Tidy it up
 
-1. In `apps/web/package.json`, rename the app so the name is unique in the repository:
+1. In `patterns/package.json`, rename the app so the name is unique in the repository:
 
    ```json
    "name": "@my-project/web",
    ```
 
-2. Delete `apps/web/.gitignore` and `apps/web/.vscode/`. The repository root already has these.
+2. Remove any generated app-level ignore and editor settings that duplicate the root configuration.
 
-3. Replace `apps/web/README.md` with a short description of your app: what it is, how to run it and how it's deployed. [`apps/demo/README.md`](../apps/demo/README.md) is an example.
+3. Use [`patterns/README.md`](../patterns/README.md) as an example for documenting your app and its deployment.
 
-4. Optional: if the app will be served from a sub-folder (like GitHub Pages at `https://OWNER.github.io/REPO/`), add `base: "./"` to `apps/web/vite.config.js`:
+4. Optional: if the app will be served from a sub-folder (like GitHub Pages at `https://OWNER.github.io/REPO/`), add `base: "./"` to `patterns/vite.config.js`:
 
    ```js
    import vue from "@vitejs/plugin-vue";
@@ -50,34 +48,34 @@ Your page goes in `src/App.vue`. See [`apps/demo/src/App.vue`](../apps/demo/src/
 
    `base: "./"` makes the built files use relative paths, so the build works from any folder.
 
-   For GitHub Pages, also add an empty `apps/web/public/.nojekyll` file. It tells Pages to serve your build as it is, instead of running it through Jekyll, which is slower and skips files whose names start with `_`. Use relative paths in `index.html` too (for example `href="./favicon.svg"`).
+   For GitHub Pages, also add an empty `patterns/public/.nojekyll` file. It tells Pages to serve your build as it is, instead of running it through Jekyll, which is slower and skips files whose names start with `_`. Use relative paths in `index.html` too (for example `href="./favicon.svg"`).
 
 ## 3. Install and run it
 
 ```bash
 pnpm install   # registers the new app with the workspace
-pnpm dev       # starts every app; open the URL it prints
+pnpm dev       # starts the patterns app and the Squiz preview separately
 ```
 
 To work on just one app, use a filter:
 
 ```bash
-pnpm --filter @my-project/web dev
-pnpm --filter @my-project/web add some-library   # add a dependency to this app only
+pnpm --filter ./patterns dev
+pnpm --filter ./patterns add some-library
 ```
 
 ## 4. Build it
 
 ```bash
-pnpm build                                     # build everything
-pnpm exec turbo run build --filter=./apps/web  # build one app (and the packages it uses)
+pnpm build                                      # build everything
+pnpm build --filter=./patterns  # build the patterns app and the packages it uses
 ```
 
-The output goes to `apps/web/dist/`, which Git ignores. Turborepo caches builds, so running the same build again without changes finishes almost instantly.
+The output goes to `patterns/dist/`, which Git ignores. Turborepo caches builds, so running the same build again without changes finishes almost instantly.
 
 ## 5. Add a test (optional)
 
-Add a `test` script to `apps/web/package.json`:
+Add a `test` script to `patterns/package.json`:
 
 ```json
 "scripts": {
@@ -116,14 +114,14 @@ See [Creating a package](packages.md) to make your own.
 
 ## 7. Deploy it
 
-To publish the build output, copy a workflow from [Workflow examples](workflow-examples.md). The branch and repository examples build `apps/web` by default; set `app-dir` under `with:` to build a different app.
+To publish the build output, copy a workflow from [Workflow examples](workflow-examples.md). The branch and repository examples build `patterns` by default; set `app-dir` under `with:` to build a different workspace package.
 
 ## How the demo is deployed
 
-[`.github/workflows/build-and-deploy-demo.yml`](../.github/workflows/build-and-deploy-demo.yml) runs when a push to `development` changes `apps/demo/`, the demo workflow itself, or the reusable [`build-and-publish.yml`](../.github/workflows/build-and-publish.yml) workflow. It:
+[`.github/workflows/build-and-deploy-demo.yml`](../.github/workflows/build-and-deploy-demo.yml) runs when a push to `development` changes `patterns/`, the demo workflow itself, or the reusable [`build-and-publish.yml`](../.github/workflows/build-and-publish.yml) workflow. It:
 
-1. builds `apps/demo`
-2. publishes `apps/demo/dist` to the `demo` branch.
+1. builds `patterns`
+2. publishes `patterns/dist` to the `demo` branch.
 
 GitHub Pages serves that branch. To set this up once, go to **Settings → Pages**, choose **Deploy from a branch**, then pick the `demo` branch and the `/ (root)` folder.
 
@@ -131,12 +129,9 @@ The workflow only runs in `qld-gov-au/matrix-cms`, so it does nothing in forks.
 
 ## The demo app in your fork
 
-Your fork starts with a copy of `apps/demo`. Everything in `apps/` belongs to your project, so either:
+Your fork starts with the example in `patterns/`. Keep it as a reference or replace it with your own app in the same workspace folder.
 
-- **delete it** once you have your own app (`rm -rf apps/demo`, then `pnpm install`), or
-- **keep it** as a reference.
-
-The [update steps](updating.md) keep your `apps/` folder as it is, so Matrix CMS updates won't bring the demo back or change your copy. `packages/utils` is shared tooling, so it stays and keeps getting updates.
+The [update steps](updating.md) keep your `patterns/` folder as it is, so Matrix CMS updates won't bring the demo back or change your copy. `packages/utils` is shared tooling, so it stays and keeps getting updates.
 
 <!-- DOCS_NAV_FOOTER_START -->
 

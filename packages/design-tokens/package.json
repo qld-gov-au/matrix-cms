@@ -1,0 +1,19 @@
+{
+  "name": "@matrix-cms/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared design tokens for Matrix CMS components",
+  "main": "./scss/main.scss",
+  "exports": {
+    ".": "./main.scss"
+  },
+  "files": [
+    "scss"
+  ],
+  "keywords": [
+    "scss",
+    "design-tokens",
+    "matrix-cms"
+  ]
+}

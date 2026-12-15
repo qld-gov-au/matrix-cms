@@ -12,14 +12,14 @@ importers:
         specifier: ^2.0.0
         version: 2.10.7
 
-  apps/component-library:
+  components:
     dependencies:
       '@matrix-cms/pattern-styles':
         specifier: workspace:*
-        version: link:../../packages/pattern-styles
+        version: link:../packages/pattern-styles
       '@matrix-cms/utils':
         specifier: workspace:*
-        version: link:../../packages/utils
+        version: link:../packages/utils
     devDependencies:
       '@squiz/dxp-cli-next':
         specifier: ^5.37.0
@@ -31,14 +31,24 @@ importers:
         specifier: ^1.70.0
         version: 1.108.2
 
-  apps/demo:
+  packages/highcharts:
+    dependencies:
+      highcharts:
+        specifier: ^12.1.0
+        version: 12.6.2
+
+  packages/pattern-styles: {}
+
+  packages/utils: {}
+
+  patterns:
     dependencies:
       '@matrix-cms/highcharts':
         specifier: workspace:*
-        version: link:../../packages/highcharts
+        version: link:../packages/highcharts
       '@matrix-cms/utils':
         specifier: workspace:*
-        version: link:../../packages/utils
+        version: link:../packages/utils
       vue:
         specifier: ^3.5.46
         version: 3.5.46
@@ -49,16 +59,6 @@ importers:
       vite:
         specifier: ^8.4.0
         version: 8.4.1(esbuild@0.28.2)(sass@1.108.2)
-
-  packages/highcharts:
-    dependencies:
-      highcharts:
-        specifier: ^12.1.0
-        version: 12.6.2
-
-  packages/pattern-styles: {}
-
-  packages/utils: {}
 
   tests: {}
 

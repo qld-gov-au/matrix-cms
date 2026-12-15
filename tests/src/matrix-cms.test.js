@@ -26,9 +26,9 @@ test("every `turbo run` script has a matching task in turbo.json", () => {
   }
 });
 
-test("pnpm-workspace.yaml includes apps, packages and tests", () => {
+test("pnpm-workspace.yaml includes components, patterns, packages and tests", () => {
   const globs = workspaceGlobs();
-  for (const glob of ["apps/*", "packages/*", "tests"]) {
+  for (const glob of ["components", "patterns", "packages/*", "tests"]) {
     assert.ok(globs.includes(glob), `pnpm-workspace.yaml should list "${glob}"`);
   }
 });

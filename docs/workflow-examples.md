@@ -10,7 +10,7 @@
 
 All examples call [`build-and-publish.yml`](../.github/workflows/build-and-publish.yml), which defines checkout, pnpm setup, Node.js LTS, the Turbo build, and the deployment steps. When copying an example into another repository, also copy the reusable workflow into `.github/workflows/`.
 
-Edit the example's `with:` block to configure what it builds and where it publishes. `app-dir` defaults to `apps/web`; `dist-dir` defaults to `<app-dir>/dist`.
+Edit the example's `with:` block to configure what it builds and where it publishes. `app-dir` defaults to `patterns`; `dist-dir` defaults to `<app-dir>/dist`.
 
 | Example | Publishes to | Setup |
 | --- | --- | --- |
@@ -20,11 +20,11 @@ Edit the example's `with:` block to configure what it builds and where it publis
 
 Each run of those two workflows commits the new build output on top of the previous one, so you keep a history and can roll back. Nothing is committed if the output hasn't changed.
 
-For a working example, see [`build-and-deploy-demo.yml`](../.github/workflows/build-and-deploy-demo.yml), which uses the same branch publishing steps to publish `apps/demo` to GitHub Pages (see [Creating an app](apps.md#how-the-demo-is-deployed)).
+For a working example, see [`build-and-deploy-demo.yml`](../.github/workflows/build-and-deploy-demo.yml), which uses the same branch publishing steps to publish `patterns` to GitHub Pages (see [Creating an app](apps.md#how-the-demo-is-deployed)).
 
 ## Deploy a component to Squiz DXP
 
-The Component Service example is manually triggered and deploys a DXP component using the Squiz DXP CLI. It is not a static-site deployment: the output directory must contain a `manifest.json` and a component format supported by the CLI. The example defaults to `apps/component/dist`; set `app-dir` and, if needed, `dist-dir` to match your app and its build output. The repository's `apps/demo` is a Vite website, not a Component Service component.
+The Component Service example is manually triggered and deploys a DXP component using the Squiz DXP CLI. It builds `components` and points at `components/dist/components/chart-example`. Set `dist-dir` to the specific component's build folder, which must contain its `manifest.json`. The `patterns` build is a Vite website, not a Component Service component.
 
 Before using the workflow:
 

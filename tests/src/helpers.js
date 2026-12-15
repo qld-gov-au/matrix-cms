@@ -31,7 +31,7 @@ export const readText = (path) => readFileSync(fromRoot(path), "utf8");
 /** Read and parse a JSON file (path relative to the repo root). */
 export const readJson = (path) => JSON.parse(readText(path));
 
-/** The entries listed under `packages:` in pnpm-workspace.yaml, e.g. ["apps/*", "packages/*"]. */
+/** The entries listed under `packages:` in pnpm-workspace.yaml, e.g. ["components", "patterns", "packages/*", "tests"]. */
 export function workspaceGlobs() {
   const globs = [];
   let inPackages = false;

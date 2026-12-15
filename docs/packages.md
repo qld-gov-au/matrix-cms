@@ -6,7 +6,7 @@
 
 # Creating a package
 
-A package is shared code that lives in `packages/` and can be used by any app in `apps/` (or by other packages). Use one when two or more apps need the same code, such as helpers, constants or UI components.
+A package is shared code that lives in `packages/` and can be used by any app in `patterns/` or `components/` (or by other packages). Use one when two or more apps need the same code, such as helpers, constants or UI components.
 
 Matrix CMS includes an example, [`packages/utils`](../packages/utils) (`@matrix-cms/utils`), built with the steps below and used by the [demo app](apps.md). This guide creates a package called `@my-project/utils`. Replace `my-project` and `utils` with your own names.
 
