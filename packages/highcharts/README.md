@@ -84,7 +84,7 @@ Line, Bar, Column, Area, Pie, Scatter, Bubble, Heatmap, TreeMap, and all other H
 For complete documentation, examples, and framework integration guides, see:
 
 - Main Documentation: `docs/highcharts.md`
-- Working Examples: [`patterns/src/highcharts-examples.js`](../../patterns/src/highcharts-examples.js)
+- Working Examples: [`patterns/vue-chart/src/highcharts-examples.js`](../../patterns/vue-chart/src/highcharts-examples.js)
 - Official Highcharts Docs: https://www.highcharts.com/docs
 
 ## Testing

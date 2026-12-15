@@ -4,7 +4,7 @@
 > This is a prototype and is not production ready at this time.
 > Please contact the Smart Service QLD web team if you are interested in reusing this feature.
 
-A starting point for new node projects: a simplified pnpm workspace with Vite and Turborepo, standard tests and workflow examples. Fork it, then build your project in `components/` or `patterns/`. Ideal for developing and embedding modular front-end interfaces into content management systems (CMS), such as [Squiz Matrix](https://matrix.squiz.net/manuals/git).
+A starting point for new node projects: a simplified pnpm workspace with Vite and Turborepo, standard tests and workflow examples. Fork it, then build your project in `component-service/` or `patterns/`. Ideal for developing and embedding modular front-end interfaces into content management systems (CMS), such as [Squiz Matrix](https://matrix.squiz.net/manuals/git).
 
 **New here?** Start with [Getting started](docs/getting-started.md). When you fork, this README becomes your project's README: edit it to describe your project.
 
@@ -38,14 +38,14 @@ pnpm docs:nav  # add navigation links to docs pages
 For just one workspace:
 
 ```bash
-pnpm --filter ./components dev  # Squiz UI at http://localhost:3300
-pnpm --filter ./patterns dev    # Vite at http://localhost:5173 by default
+pnpm --filter ./component-service dev    # Squiz UI at http://localhost:3300
+pnpm --filter ./patterns/vue-chart dev   # Vite at http://localhost:5173 by default
 ```
 
 ## Structure
 
-- `components/` — the [Squiz component library](components/README.md) and its local preview
-- `patterns/` — the independent [Vite app](patterns/README.md) for patterns and demos
+- `component-service/` — the [Squiz component library](component-service/README.md) and its local preview
+- `patterns/*` — independent apps such as the [Vue chart demo](patterns/vue-chart/README.md)
 - `packages/*` — shared packages (Matrix CMS has an example, `packages/utils`; see [Creating a package](docs/packages.md))
 - `docs/` — documentation pages
 - `tests/` — standard tests and shared test helpers
@@ -56,7 +56,7 @@ pnpm --filter ./patterns dev    # Vite at http://localhost:5173 by default
 - [Getting started](docs/getting-started.md) — fork or template Matrix CMS, make the README your own
 - [Keeping your project up to date](docs/updating.md) — pull in Matrix CMS updates while keeping your README and apps
 - [Documentation](docs/documentation.md) — adding docs pages
-- [Component Library](components/README.md) — previewing and building DXP components
+- [Component Library](component-service/README.md) — previewing and building DXP components
 - [Creating an app](docs/apps.md) — develop the Vite patterns app and deploy it
 - [Creating a package](docs/packages.md) — share code between apps
 - [Tests](docs/tests.md) — running tests, the standard checks and shared helpers

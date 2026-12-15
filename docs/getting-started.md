@@ -25,11 +25,11 @@ your own projects
 | Where | What goes there |
 | --- | --- |
 | **Matrix CMS** | Shared setup used by every project: workspace and build configuration, CI workflows, `tests/`, `docs/` pages about the tooling, and `packages/*` that are useful everywhere. |
-| **Your project** | Your applications and components: everything in `components/` and `patterns/`, your `README.md`, your own `docs/` pages, and any project-specific configuration. |
+| **Your project** | Your applications and components: everything in `component-service/` and `patterns/`, your `README.md`, your own `docs/` pages, and any project-specific configuration. |
 
-Matrix CMS includes an example [patterns app](../patterns/) and a [Squiz component library](../components/). The [update steps](updating.md) show how to keep your project code when you pull in shared tooling changes.
+Matrix CMS includes a [Vue chart demo](../patterns/vue-chart/) and a [Squiz component library](../component-service/). The [update steps](updating.md) show how to keep your project code when you pull in shared tooling changes.
 
-After `pnpm install`, run `pnpm dev` at the root to start the two independent tasks. The [Squiz preview](../components/README.md#running-the-dev-server) defaults to port 3300 and the [patterns app](../patterns/README.md) runs its own Vite server, normally on port 5173. Use `pnpm --filter ./components dev` or `pnpm --filter ./patterns dev` to start only one.
+After `pnpm install`, run `pnpm dev` at the root to start the independent tasks. The [Squiz preview](../component-service/README.md#running-the-dev-server) defaults to port 3300 and the [Vue chart demo](../patterns/vue-chart/README.md) runs its own Vite server, normally on port 5173. Use `pnpm --filter ./component-service dev` or `pnpm --filter ./patterns/vue-chart dev` to start only one.
 
 ## 1. Create your project
 
@@ -62,7 +62,7 @@ Use a template only if you don't need future Matrix CMS updates, or you need a p
 2. Add project-specific setup, configuration and deployment steps, or put them in your own `docs/` pages and link them from the Documentation list (see [Documentation](documentation.md)).
 3. Keep the links to the Matrix CMS pages in the Documentation list.
 
-Then commit and push, and build your application in `patterns/` or `components/` (see [Creating an app](apps.md)).
+Then commit and push, and build your application in `patterns/` or your components in `component-service/`.
 
 ## 3. Recommended GitHub settings
 

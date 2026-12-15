@@ -7,7 +7,7 @@
     "dev": "turbo run dev --continue=dependencies-successful",
     "lint": "turbo run lint",
     "test": "turbo run test",
-    "scaffold": "node components/scripts/scaffold.js",
+    "scaffold": "node component-service/scripts/scaffold.js",
     "docs:nav": "node docs/utils/sync-docs-nav.mjs"
   },
   "devDependencies": {

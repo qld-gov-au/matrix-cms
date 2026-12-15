@@ -1,5 +1,5 @@
 packages:
-  - "components"
-  - "patterns"
+  - "component-service"
+  - "patterns/*"
   - "packages/*"
   - "tests"

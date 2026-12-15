@@ -6,7 +6,7 @@ on:
       app-dir:
         description: Workspace app to build
         type: string
-        default: apps/web
+        default: patterns/vue-chart
       dist-dir:
         description: Output directory, defaulting to the app's dist directory
         type: string
