@@ -24,6 +24,8 @@ For a working example, see [`build-and-deploy-demo.yml`](../.github/workflows/bu
 
 ## Deploy a component to Squiz DXP
 
+For an interactive login and deployment from your terminal, see [local component deployment](local-component-deployment.md).
+
 The Component Service example is manually triggered and deploys a DXP component using the Squiz DXP CLI. It builds `component-service` and points at `component-service/dist/components/data-visualisations`. Set `dist-dir` to the specific component's build folder, which must contain its `manifest.json`. The Vue chart demo is a Vite website, not a Component Service component.
 
 Before using the workflow:

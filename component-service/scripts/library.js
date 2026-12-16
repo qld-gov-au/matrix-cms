@@ -141,7 +141,8 @@ export async function buildLibrary({ libraryRoot = appRoot, production = true } 
         ...jsOptions,
         entryPoints: [path.join(component.dir, entry)],
         outfile: path.join(destDir, entry),
-        platform: 'neutral'
+        platform: 'neutral',
+        mainFields: ['module', 'main']
       });
     }
   }

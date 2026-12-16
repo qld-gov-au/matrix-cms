@@ -9,6 +9,7 @@
     "dev": "node scripts/preview.js",
     "lint": "eslint . --ext .js",
     "scaffold": "node scripts/scaffold.js",
+    "deploy": "node scripts/login.js",
     "test": "node --test"
   },
   "dependencies": {

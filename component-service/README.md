@@ -58,6 +58,10 @@ Root `pnpm dev` runs this task alongside independent [patterns apps](../patterns
 
 Copy [`.env.example`](.env.example) to `component-service/.env` for optional preview settings. If the default UI port is taken, change `DXP_UI_PORT` there or run `DXP_UI_PORT=3400 pnpm dev` from the root. Squiz also uses the next port for live reload, and the renderer stays on `5555`. Variables intended for component code must be declared in that component's `environment` manifest array and are available through the runtime's `info.env`. They do not configure patterns apps. Restart component dev after changing `.env`.
 
+### Deploying to Squiz DXP
+
+See [local component deployment](../docs/local-component-deployment.md) for logging in, publishing from your terminal, and adding components to a Matrix component set. For deployments using a GitHub Actions environment and API token, see the [deployment workflow](../docs/workflow-examples.md#deploy-a-component-to-squiz-dxp).
+
 ### Building for Production
 
 ```bash
@@ -116,7 +120,7 @@ Put helpers that aren't specific to one component in [`@matrix-cms/utils`](../pa
 import { onDomReady, xssSafeContent } from '@matrix-cms/utils';
 ```
 
-The build bundles these imports into each component's DXP output, so deployed components don't need workspace packages. Always pass CMS content through `xssSafeContent`, and check enum values against their allowed values, before putting them in HTML.
+The build bundles these imports into each component's DXP output, so deployed components don't need workspace packages. Always pass CMS content through `xssSafeContent`, and check enum values against their allowed values, before putting them in HTML. The exception is rich text from `FormattedText` fields, which is already HTML: render it with `sanitizeHtml` instead.
 
 ## Available Styling Resources
 

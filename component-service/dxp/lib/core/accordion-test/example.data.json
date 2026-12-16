@@ -1,0 +1,19 @@
+{
+  "groupId": "accordion-group-1",
+  "toggleAll": true,
+  "headingTag": "h2",
+  "accordionItems": [
+    {
+      "id": "One",
+      "title": "First panel",
+      "expanded": true,
+      "content": "<p>This panel starts <strong>open</strong>.</p>"
+    },
+    {
+      "id": "Two",
+      "title": "Second panel",
+      "expanded": false,
+      "content": "This panel starts closed."
+    }
+  ]
+}
