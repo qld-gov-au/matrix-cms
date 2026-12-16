@@ -57,6 +57,7 @@ pnpm --filter ./patterns/vue-chart dev   # Vite at http://localhost:5173 by defa
 - [Keeping your project up to date](docs/updating.md) — pull in Matrix CMS updates while keeping your README and apps
 - [Documentation](docs/documentation.md) — adding docs pages
 - [Component Library](component-service/README.md) — previewing and building DXP components
+- [Local component deployment](docs/local-component-deployment.md) — publish from your terminal and add components to a Matrix component set
 - [Creating an app](docs/apps.md) — develop the Vite patterns app and deploy it
 - [Creating a package](docs/packages.md) — share code between apps
 - [Tests](docs/tests.md) — running tests, the standard checks and shared helpers
