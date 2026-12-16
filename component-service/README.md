@@ -116,7 +116,7 @@ Put helpers that aren't specific to one component in [`@matrix-cms/utils`](../pa
 import { onDomReady, xssSafeContent } from '@matrix-cms/utils';
 ```
 
-The build bundles these imports into each component's DXP output, so deployed components don't need workspace packages. Always pass CMS content through `xssSafeContent`, and check enum values against their allowed values, before putting them in HTML.
+The build bundles these imports into each component's DXP output, so deployed components don't need workspace packages. Always pass CMS content through `xssSafeContent`, and check enum values against their allowed values, before putting them in HTML. The exception is rich text from `FormattedText` fields, which is already HTML: render it with `sanitizeHtml` instead.
 
 ## Available Styling Resources
 
