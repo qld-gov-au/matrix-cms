@@ -6,10 +6,13 @@
   "description": "Shared design tokens for Matrix CMS components",
   "main": "./scss/main.scss",
   "exports": {
-    ".": "./main.scss"
+    ".": "./main.scss",
+    "./tokens/light": "./tokens/Light.tokens.json",
+    "./tokens/dark": "./tokens/Dark.tokens.json"
   },
   "files": [
-    "scss"
+    "scss",
+    "tokens"
   ],
   "keywords": [
     "scss",

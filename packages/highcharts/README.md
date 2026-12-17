@@ -7,6 +7,8 @@ A reusable, vanilla JavaScript wrapper for Highcharts that provides easy chart c
 - **Framework-agnostic**: Pure JavaScript, works with any framework or vanilla JS
 - **Simple API**: Easy-to-use functions for creating and updating charts
 - **Chart Manager**: Built-in chart lifecycle management
+- **Accessible by default**: Highcharts accessibility module included
+- **Themed**: Matrix CMS light/dark theme from the design tokens
 - **Type-safe**: Supports both JavaScript and TypeScript
 
 ## Installation
@@ -73,6 +75,27 @@ const chart = createResponsiveChart(container, {
   type: 'line',
   title: 'Mobile-Friendly'
 });
+```
+
+### Accessibility
+
+The Highcharts accessibility module is always loaded. Add a screen reader summary with `description`, or pass any `accessibility` options.
+
+```javascript
+createChart(container, { title: 'Sales', description: 'Sales rose 80% over five months.', series });
+```
+
+### Themes
+
+Charts use the Matrix CMS theme built from `@matrix-cms/design-tokens`. Pick a mode, override it, or opt out:
+
+```javascript
+import { createChart, getPalette } from '@matrix-cms/highcharts';
+
+createChart(container, { series });                  // light (default)
+createChart(container, { mode: 'dark', series });    // dark
+createChart(container, { theme: false, series });    // plain Highcharts
+const { categorical, diverging, monochromatic } = getPalette('light');
 ```
 
 ## Supported Chart Types

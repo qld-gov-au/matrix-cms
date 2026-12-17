@@ -166,6 +166,53 @@ const chart = createResponsiveChart(document.getElementById('responsive'), {
 });
 ```
 
+## Accessibility
+
+The Highcharts [accessibility module](https://www.highcharts.com/docs/accessibility/accessibility-module) is loaded automatically, so every chart gets screen reader descriptions, keyboard navigation and ARIA markup. Use `description` as a shortcut for `accessibility.description`, or pass any [accessibility options](https://api.highcharts.com/highcharts/accessibility) directly:
+
+```javascript
+createChart(container, {
+  type: 'column',
+  title: 'Rainfall by month',
+  description: 'Rainfall peaked in February at 120mm.',
+  accessibility: {
+    keyboardNavigation: { enabled: true }
+  },
+  series: [{ name: 'Rainfall', data: [80, 120, 60] }]
+});
+```
+
+## Themes
+
+Every chart uses the Matrix CMS theme, built from the Figma design tokens in [`packages/design-tokens/tokens`](../packages/design-tokens/tokens). It sets the background, text, grid and axis colours and uses the categorical palette for series colours. Options you pass to a chart always take precedence over the theme.
+
+The tokens come in two modes. Charts use `light` unless you set `mode: 'dark'`. `update()` keeps a chart's mode unless you pass a new one.
+
+```javascript
+import { createChart } from '@matrix-cms/highcharts';
+
+createChart(container, { mode: 'dark', title: 'Dark chart', series: [{ data: [1, 3, 2] }] });
+```
+
+Set `theme` to your own options object to replace the theme for one chart, or to `false` to use plain Highcharts defaults.
+
+The diverging and monochromatic scales are available from `getPalette(mode)`, for example for heatmap colour axes:
+
+```javascript
+import { createChart, getPalette } from '@matrix-cms/highcharts';
+
+const { monochromatic } = getPalette('light');
+createChart(container, {
+  type: 'heatmap',
+  colorAxis: { stops: monochromatic.map((color, i) => [i / (monochromatic.length - 1), color]) },
+  series
+});
+```
+
+`getTheme(mode)` returns the theme's Highcharts options, and `themeModes` lists the available modes.
+
+To update the theme, re-export `Light.tokens.json` and `Dark.tokens.json` from Figma into `packages/design-tokens/tokens`. The `Color/General`, `Color/Categorical`, `Color/Diverging` and `Color/Monochromatic` groups are required.
+
 ## Supported Chart Types
 
 All standard Highcharts types are supported:

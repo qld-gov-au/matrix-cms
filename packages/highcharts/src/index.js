@@ -1,4 +1,11 @@
-import Highcharts from 'highcharts';
+// Use the ES module build so add-on modules register on the same instance
+// (the UMD add-ons rely on a browser `window._Highcharts` global).
+import Highcharts from 'highcharts/es-modules/masters/highcharts.src.js';
+import 'highcharts/es-modules/masters/modules/accessibility.src.js';
+
+import { getTheme } from './theme.js';
+
+export { getTheme, getPalette, themeModes } from './theme.js';
 
 /**
  * Creates a Highcharts instance with simplified API
@@ -13,6 +20,7 @@ export function createChart(container, options) {
 
   // Build the Highcharts configuration
   const config = buildChartConfig(options);
+  const themeState = pickThemeOptions(options);
 
   // Create the chart
   const chart = Highcharts.chart(container, config);
@@ -21,7 +29,9 @@ export function createChart(container, options) {
   return {
     // Original Highcharts methods
     update(newOptions) {
-      const updatedConfig = buildChartConfig(newOptions);
+      // Keep the chart's mode/theme unless the update changes them
+      Object.assign(themeState, pickThemeOptions(newOptions));
+      const updatedConfig = buildChartConfig({ ...newOptions, ...themeState });
       chart.update(updatedConfig);
       return this;
     },
@@ -126,6 +136,13 @@ export function createChartManager() {
   };
 }
 
+function pickThemeOptions(options = {}) {
+  const picked = {};
+  if ('mode' in options) picked.mode = options.mode;
+  if ('theme' in options) picked.theme = options.theme;
+  return picked;
+}
+
 /**
  * Build a complete Highcharts configuration from simplified options
  * @private
@@ -145,6 +162,10 @@ function buildChartConfig(options) {
     plotOptions,
     colors,
     chart: chartOptions,
+    mode = 'light',
+    theme = getTheme(mode),
+    description,
+    accessibility,
     ...rest
   } = options;
 
@@ -157,6 +178,13 @@ function buildChartConfig(options) {
     ...rest
   };
 
+  if (description || accessibility) {
+    config.accessibility = {
+      ...(description && { description }),
+      ...accessibility
+    };
+  }
+
   // Only add optional properties if they're provided
   if (title) config.title = { text: title };
   if (subtitle) config.subtitle = { text: subtitle };
@@ -167,7 +195,8 @@ function buildChartConfig(options) {
   if (plotOptions) config.plotOptions = plotOptions;
   if (colors) config.colors = colors;
 
-  return config;
+  // Chart-specific options take precedence over the theme; `theme: false` opts out
+  return theme ? Highcharts.merge(theme, config) : config;
 }
 
 /**

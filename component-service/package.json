@@ -13,13 +13,14 @@
     "test": "node --test"
   },
   "dependencies": {
+    "@matrix-cms/highcharts": "workspace:*",
     "@matrix-cms/pattern-styles": "workspace:*",
     "@matrix-cms/utils": "workspace:*"
   },
   "devDependencies": {
+    "@squiz/dxp-cli-next": "^5.37.0",
     "esbuild": "^0.28.2",
-    "sass": "^1.70.0",
-    "@squiz/dxp-cli-next": "^5.37.0"
+    "sass": "^1.70.0"
   },
   "keywords": [
     "dxp",

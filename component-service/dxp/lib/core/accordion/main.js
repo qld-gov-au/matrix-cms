@@ -59,7 +59,7 @@ export default {
     },
 };
 
-export class AccordionTest {
+export class Accordion {
     constructor(element, input) {
         this.element = element;
         this.element.innerHTML = renderAccordion(input);

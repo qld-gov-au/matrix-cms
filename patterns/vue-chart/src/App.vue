@@ -10,6 +10,7 @@ let chart = null;
 onMounted(() => {
   if (chartContainer.value) {
     chart = createChart(chartContainer.value, {
+      mode: 'dark',
       type: "column",
       title: "Sample Revenue Data",
       series: [
