@@ -34,16 +34,16 @@ The CLI uses the console and tenant saved at login unless your shell exports ove
 
 ### One component
 
-Dry-run Accordion Test from the repository root:
+Dry-run Accordion from the repository root:
 
 ```bash
-pnpm --filter ./component-service exec dxp-next cmp deploy ./dist/components/accordion-test --dry-run
+pnpm --filter ./component-service exec dxp-next cmp deploy ./dist/components/accordion --dry-run
 ```
 
 If that succeeds, publish it:
 
 ```bash
-pnpm --filter ./component-service exec dxp-next cmp deploy ./dist/components/accordion-test
+pnpm --filter ./component-service exec dxp-next cmp deploy ./dist/components/accordion
 ```
 
 ### The whole library

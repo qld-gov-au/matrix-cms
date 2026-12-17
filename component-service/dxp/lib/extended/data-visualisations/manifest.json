@@ -3,12 +3,12 @@
   "name": "data-visualisations",
   "namespace": "matrix-cms-data-visualisations",
   "displayName": "Data Visualisations",
-  "description": "A simple data visualisations component for displaying rich text content",
-  "version": "1.0.0",
+  "description": "A themed Highcharts bar, column, line, multi-series line, area or pie chart with an accessible data table fallback",
+  "version": "1.1.0",
   "type": "edge",
   "mainFunction": "main",
   "icon": {
-    "id": "text_fields",
+    "id": "bar_chart",
     "color": {
       "type": "enum",
       "value": "blue"
@@ -20,36 +20,192 @@
       "entry": "main.js",
       "input": {
         "type": "object",
-        "required": [],
+        "required": [
+          "series"
+        ],
         "properties": {
-          "content": {
-            "type": "FormattedText",
-            "title": "Content",
-            "description": "Rich text content to display",
-            "default": "Enter your text here",
-            "translatable": true,
-            "ui:metadata": {
-              "inlineEditable": true
-            }
+          "chartType": {
+            "type": "string",
+            "title": "Chart type",
+            "enum": [
+              "bar",
+              "column",
+              "line",
+              "multi-series-line",
+              "area",
+              "pie"
+            ],
+            "default": "column",
+            "description": "Line and pie charts show the first series only; use multi-series line to compare series"
+          },
+          "theme": {
+            "type": "string",
+            "title": "Theme",
+            "description": "Colour mode from the design tokens",
+            "enum": [
+              "light",
+              "dark"
+            ],
+            "default": "light"
+          },
+          "palette": {
+            "type": "string",
+            "title": "Colour palette",
+            "description": "Categorical for unrelated series, monochromatic for ordered values, diverging for values either side of a midpoint",
+            "enum": [
+              "categorical",
+              "monochromatic",
+              "diverging"
+            ],
+            "default": "categorical"
+          },
+          "showLegend": {
+            "type": "boolean",
+            "title": "Show legend",
+            "description": "Always hidden for single-series line charts",
+            "default": true
+          },
+          "showDataLabels": {
+            "type": "boolean",
+            "title": "Show data labels",
+            "description": "Print each value on the chart",
+            "default": false
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "default": "",
+            "translatable": true
+          },
+          "subtitle": {
+            "type": "string",
+            "title": "Subtitle",
+            "default": "",
+            "translatable": true
+          },
+          "yAxisTitle": {
+            "type": "string",
+            "title": "Y-axis title",
+            "description": "Ignored for pie charts",
+            "default": "",
+            "translatable": true
+          },
+          "categories": {
+            "type": "array",
+            "title": "Categories",
+            "description": "X-axis labels, or slice names for pie charts",
+            "items": {
+              "type": "string",
+              "title": "Category"
+            },
+            "default": []
+          },
+          "series": {
+            "type": "array",
+            "title": "Series",
+            "items": {
+              "type": "object",
+              "title": "Series",
+              "required": [
+                "name",
+                "data"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "title": "Name",
+                  "translatable": true
+                },
+                "data": {
+                  "type": "array",
+                  "title": "Values",
+                  "description": "One value per category",
+                  "items": {
+                    "type": "number",
+                    "title": "Value"
+                  }
+                }
+              }
+            },
+            "default": []
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "Caption shown below the chart",
+            "default": "",
+            "translatable": true
           }
         }
       },
       "output": {
-        "responseType": "html",
-        "staticFiles": [
-          { "location": "header", "file": { "type": "css", "filepath": "library.css" } },
-          { "location": "footer", "file": { "type": "js", "module": "module", "filepath": "library.js" } }
-        ]
+        "responseType": "html"
       }
     }
   ],
-  "staticFiles": { "locationRoot": "./" },
   "previews": {
     "default": {
       "functionData": {
         "main": {
-          "inputData": { "type": "file", "path": "example.data.json" },
-          "wrapper": { "path": "preview.html" }
+          "inputData": {
+            "type": "file",
+            "path": "example.data.json"
+          },
+          "wrapper": {
+            "path": "preview.html"
+          }
+        }
+      }
+    },
+    "bar": {
+      "functionData": {
+        "main": {
+          "inputData": {
+            "type": "file",
+            "path": "previews/bar.json"
+          },
+          "wrapper": {
+            "path": "preview.html"
+          }
+        }
+      }
+    },
+    "column-dark": {
+      "functionData": {
+        "main": {
+          "inputData": {
+            "type": "file",
+            "path": "previews/column-dark.json"
+          },
+          "wrapper": {
+            "path": "preview.html"
+          }
+        }
+      }
+    },
+    "line": {
+      "functionData": {
+        "main": {
+          "inputData": {
+            "type": "file",
+            "path": "previews/line.json"
+          },
+          "wrapper": {
+            "path": "preview.html"
+          }
+        }
+      }
+    },
+    "pie-monochromatic": {
+      "functionData": {
+        "main": {
+          "inputData": {
+            "type": "file",
+            "path": "previews/pie.json"
+          },
+          "wrapper": {
+            "path": "preview.html"
+          }
         }
       }
     }

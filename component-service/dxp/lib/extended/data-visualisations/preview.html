@@ -5,9 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Data Visualisations Component Preview</title>
   [component://static-header]
+  <style>
+    .data-visualisations__chart { min-height: 400px; }
+    .data-visualisations:not(.data-visualisations--ready) .data-visualisations__chart { display: none; }
+    .data-visualisations--ready .data-visualisations__table { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  </style>
 </head>
 <body>
   [component://output]
   [component://static-footer]
+  <!-- Preview only: on a site, the page template loads the component library bundle (dist/main.js), which mounts the chart. -->
+  <script src="https://cdn.jsdelivr.net/npm/highcharts@12/highcharts.js"></script>
+  <script>
+    // main() embeds complete Highcharts options (theme included), so the preview draws exactly what the library would.
+    document.querySelectorAll('[data-component="data-visualisations"]').forEach(function (figure) {
+      var data = JSON.parse(figure.querySelector('script.data-visualisations__config').textContent);
+      Highcharts.chart(figure.querySelector('.data-visualisations__chart'), data.options);
+      figure.classList.add('data-visualisations--ready');
+    });
+  </script>
 </body>
 </html>

@@ -1,0 +1,46 @@
+{
+  "chartType": "line",
+  "theme": "light",
+  "palette": "categorical",
+  "showLegend": true,
+  "showDataLabels": false,
+  "title": "Brisbane visitors by quarter",
+  "subtitle": "2025 financial year",
+  "yAxisTitle": "Visitors",
+  "categories": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "series": [
+    {
+      "name": "Brisbane",
+      "data": [
+        1200,
+        1500,
+        1800,
+        1650
+      ]
+    },
+    {
+      "name": "Cairns",
+      "data": [
+        800,
+        950,
+        1100,
+        1020
+      ]
+    },
+    {
+      "name": "Gold Coast",
+      "data": [
+        1500,
+        1700,
+        2100,
+        1900
+      ]
+    }
+  ],
+  "description": "Quarterly visitor numbers for Brisbane."
+}

@@ -1,8 +1,40 @@
 // Data Visualisations Component Styles
 
 .data-visualisations {
-  // Base styles here 
-  &.data-visualisations--example {
-    // Example modifier styles here
+  margin: 0 0 1.5rem;
+
+  &__chart {
+    min-height: 400px;
+  }
+
+  // The chart is drawn client-side; hide it until it mounts so the table is the no-JS fallback.
+  &:not(&--ready) &__chart {
+    display: none;
+  }
+
+  // Once mounted, keep the table for screen readers only.
+  &--ready &__table {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  &__table {
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 0.25rem 0.75rem;
+      text-align: right;
+      border-bottom: 1px solid #ccc;
+    }
+
+    th[scope='row'],
+    caption {
+      text-align: left;
+    }
   }
 }
