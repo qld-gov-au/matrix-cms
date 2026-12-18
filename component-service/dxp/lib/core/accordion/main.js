@@ -1,57 +1,35 @@
-import {sanitizeHtml, xssSafeContent} from '@matrix-cms/utils';
+import template from '@qld-gov-au/qgds-bootstrap5/src/components/bs5/accordion/accordion.hbs';
+import { createQgdsRenderer, qgdsRichText } from '../../../../src/scripts/qgds-template.js';
 
-function renderAccordionItem(headingTag, item, index) {
-    const itemId = xssSafeContent(item?.id || '');
-    const expanded = Boolean(item.expanded);
-    return `
-    <div class="accordion-item">
-      <${headingTag} class="accordion-header" id="heading-${itemId}">
-          <button class="accordion-button ${expanded ? '' : 'collapsed'}" type="button"
-                  data-bs-toggle="collapse" data-bs-target="#collapse-${itemId}"
-                  aria-expanded="${expanded}" aria-controls="collapse-${itemId}" data-sq-field="accordionItems[${index}].title">
-              ${xssSafeContent(item.title)}
-          </button>
-      </${headingTag}>
+const HEADING_TAGS = ['h2', 'h3', 'h4', 'h5', 'h6'];
 
-      <div id="collapse-${itemId}" class="accordion-collapse collapse ${expanded ? 'show' : ''}"
-          aria-labelledby="heading-${itemId}">
-          <div class="accordion-body" data-sq-field="accordionItems[${index}].content">
-              ${sanitizeHtml(item.content)}
-          </div>
-      </div>
-    </div>
-  `;
-}
-
-function renderToggleAll() {
-    return `
-        <div class="accordion-toggle">
-            <button class="accordion-toggle-btn accordion-toggle-btn--closed" type="button">Open all</button>
-        </div>
-    `;
-}
-
-function renderAccordion(input) {
-    const {groupId, toggleAll, headingTag, wrapperClasses, accordionItems} = input || {};
+/** Maps manifest input onto the QGDS template, or returns null when there are no panels. */
+export function toTemplateData(input) {
+    const {groupId, toggleAll, headingTag, accordionItems} = input || {};
     const tag = headingTag || 'h2';
-    if (!['h2', 'h3', 'h4', 'h5', 'h6'].includes(tag)) {
+    if (!HEADING_TAGS.includes(tag)) {
         throw new TypeError('headingTag must be h2, h3, h4, h5 or h6.');
     }
 
-    const items = (accordionItems || []).map((item, index) => renderAccordionItem(tag, item, index)).join('');
-    if (!items) {
-        return '';
-    }
+    const items = (accordionItems || []).map((item, index) => ({
+        id: item?.id || '',
+        title: item?.title,
+        expanded: Boolean(item?.expanded),
+        content: qgdsRichText(item?.content),
+        // Rendered once QGDS's accordion.hbs supports Squiz inline-editing hooks.
+        sqFieldTitle: `accordionItems[${index}].title`,
+        sqFieldContent: `accordionItems[${index}].content`,
+    }));
 
-    return `
-        <div class="${xssSafeContent(wrapperClasses)}">
-            <div class="accordion-group">
-                ${toggleAll ? renderToggleAll() : ''}
-                <div class="accordion" id="${xssSafeContent(groupId)}">${items}</div>
-            </div>
-        </div>
-    `;
+    return items.length ? {
+        groupid: groupId,
+        toggleAll: Boolean(toggleAll),
+        headingTag: tag,
+        accordionItems: items,
+    } : null;
 }
+
+const renderAccordion = createQgdsRenderer(template, toTemplateData);
 
 export default {
     async main(input) {

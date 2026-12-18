@@ -38,7 +38,7 @@ Narrow the scope while iterating, then run the full `pnpm test` before finishing
 ```bash
 pnpm --filter ./component-service test        # component library + its components
 pnpm --filter @matrix-cms/utils test           # one package
-cd component-service && node --test dxp/lib/core/accordion/main.test.js   # one file
+cd component-service && node --import ./scripts/hbs-register.js --test dxp/lib/core/accordion/main.test.js   # one file
 pnpm build --filter=./patterns/vue-chart       # one app and the packages it uses
 ```
 
