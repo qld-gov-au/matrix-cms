@@ -1,5 +1,6 @@
 import { getPalette, getTheme, themeModes } from '@matrix-cms/highcharts/theme';
 import { onDomReady, xssSafeContent } from '@matrix-cms/utils';
+import { fetchChartData } from './data-source.js';
 
 export const CHART_TYPES = ['bar', 'column', 'line', 'multi-series-line', 'area', 'pie'];
 export const THEMES = themeModes;
@@ -146,10 +147,24 @@ function renderTable(config) {
       </table>`;
 }
 
+// Live data replaces the saved categories and series; if it fails, the saved values are shown with a notice.
+async function withLiveData(input, info) {
+  if (!input.dataSource?.resourceId) return { input };
+  try {
+    const live = await fetchChartData(input.dataSource, { token: info?.env?.DATA_QLD_API_TOKEN });
+    return { input: { ...input, ...live } };
+  } catch {
+    const saved = Array.isArray(input.series) && input.series.length > 0;
+    return { input, notice: saved ? 'Live data is unavailable, so this shows saved data.' : 'Live data is currently unavailable.' };
+  }
+}
+
 // DXP Export - called by Squiz DXP platform
 export default {
-  async main(input = {}) {
+  async main(rawInput = {}, info = {}) {
+    const { input, notice } = await withLiveData(rawInput, info);
     const config = normaliseChart(input);
+    const status = notice ? `<p class="data-visualisations__status" role="status">${notice}</p>` : '';
     const description = input.description ? `<figcaption class="data-visualisations__description">${xssSafeContent(input.description)}</figcaption>` : '';
 
     // `options` is ready for Highcharts.chart(); `config` lets the browser class re-render after updates.
@@ -157,6 +172,7 @@ export default {
       <figure class="data-visualisations data-visualisations--${config.type} data-visualisations--${config.theme}" data-component="data-visualisations">
         <div class="data-visualisations__chart" aria-hidden="true"></div>
         <script type="application/json" class="data-visualisations__config">${serialise({ config, options: toChartOptions(config) })}</script>
+        ${status}
         ${renderTable(config)}
         ${description}
       </figure>

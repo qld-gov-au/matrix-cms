@@ -1,46 +1,35 @@
 {
-  "chartType": "pie",
   "theme": "light",
   "palette": "monochromatic",
   "showLegend": true,
   "showDataLabels": false,
-  "title": "Brisbane visitors by quarter",
-  "subtitle": "Share of 2025 financial year",
-  "yAxisTitle": "Visitors",
+  "subtitle": "Queensland road crashes, data.qld.gov.au",
+  "chartType": "pie",
+  "title": "Crashes by severity",
   "categories": [
-    "Q1",
-    "Q2",
-    "Q3",
-    "Q4"
+    "Hospitalisation",
+    "Medical treatment",
+    "Property damage only",
+    "Minor injury",
+    "Fatal"
   ],
   "series": [
     {
-      "name": "Brisbane",
+      "name": "Crashes",
       "data": [
-        1200,
-        1500,
-        1800,
-        1650
-      ]
-    },
-    {
-      "name": "Cairns",
-      "data": [
-        800,
-        950,
-        1100,
-        1020
-      ]
-    },
-    {
-      "name": "Gold Coast",
-      "data": [
-        1500,
-        1700,
-        2100,
-        1900
+        136963,
+        132637,
+        87432,
+        59501,
+        6547
       ]
     }
   ],
-  "description": "Share of Brisbane visitors by quarter."
+  "description": "Live from the Queensland Government open data portal. Saved values are shown if the feed is unavailable.",
+  "dataSource": {
+    "resourceId": "e88943c0-5968-4972-a15f-38e120d72ec0",
+    "categoryField": "Crash_Severity",
+    "seriesName": "Crashes",
+    "sort": "value"
+  }
 }
