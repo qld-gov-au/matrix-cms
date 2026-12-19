@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { findComponents, pascalCase } from './components.js';
+import { hbsPlugin } from './hbs.js';
 
 export const appRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const projectRoot = path.join(appRoot, '..');
@@ -96,6 +97,7 @@ export async function buildLibrary({ libraryRoot = appRoot, production = true } 
     minify: production,
     sourcemap: production ? false : 'inline',
     target: ['es2020'],
+    plugins: [hbsPlugin()],
     logLevel: 'silent'
   };
   await esbuild.build({
