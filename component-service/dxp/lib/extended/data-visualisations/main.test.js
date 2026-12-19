@@ -36,9 +36,25 @@ function fakeElement(html) {
 test('data visualisations renders the chart config and a data table', async () => {
   const html = await component.main(example);
   assert.match(html, /data-component="data-visualisations"/);
-  assert.match(html, /<caption>Visitors by quarter<\/caption>/);
-  assert.match(html, /<th scope="row">Q1<\/th><td>1200<\/td><td>800<\/td><td>1500<\/td>/);
+  assert.match(html, /<caption data-sq-field="title">Visitors by quarter<\/caption>/);
+  assert.match(html, /<th scope="row" data-sq-field="categories\[0\]">Q1<\/th><td>1200<\/td><td>800<\/td><td>1500<\/td>/);
   assert.deepEqual(readConfig(html).categories, example.categories);
+});
+
+test('data visualisations marks saved text fields for inline editing', async () => {
+  const html = await component.main({
+    title: 'Visitors',
+    description: 'Visitor totals',
+    categories: ['Q1'],
+    series: [{ name: 'Brisbane', data: [1200] }, { data: [800, 700] }]
+  });
+
+  assert.match(html, /<caption data-sq-field="title">Visitors<\/caption>/);
+  assert.match(html, /<th scope="col" data-sq-field="series\[0\]\.name">Brisbane<\/th>/);
+  assert.doesNotMatch(html, /data-sq-field="series\[1\]\.name"/);
+  assert.match(html, /<th scope="row" data-sq-field="categories\[0\]">Q1<\/th>/);
+  assert.match(html, /class="data-visualisations__description" data-sq-field="description"/);
+  assert.match(html, /<th scope="row">2<\/th>/);
 });
 
 test('data visualisations escapes text and cannot break out of the config script', async () => {
@@ -99,11 +115,19 @@ test('data visualisations renders live data in place of saved values, with the t
   const fetch = t.mock.method(globalThis, 'fetch', async () =>
     Response.json({ success: true, result: { records: [{ category: '2004', value: 25 }, { category: '<script>x</script>', value: 3 }] } })
   );
-  const html = await component.main({ ...fallback, dataSource: liveSource }, { env: { DATA_QLD_API_TOKEN: 'secret' } });
+  const html = await component.main({
+    ...fallback,
+    title: 'Saved title',
+    description: 'Saved description',
+    dataSource: liveSource
+  }, { env: { DATA_QLD_API_TOKEN: 'secret' } });
 
   assert.deepEqual(readConfig(html).categories, ['<script>x</script>', '2004']);
   assert.deepEqual(readConfig(html).series, [{ name: 'Crashes', data: [3, 25] }]);
   assert.match(html, /<th scope="row">2004<\/th><td>25<\/td>/);
+  assert.match(html, /<caption data-sq-field="title">Saved title<\/caption>/);
+  assert.match(html, /class="data-visualisations__description" data-sq-field="description"/);
+  assert.doesNotMatch(html, /data-sq-field="(?:categories|series)\[/);
   assert.equal(html.match(/<script/g).length, 1);
   assert.doesNotMatch(html, /secret|data-visualisations__status/);
   assert.equal(fetch.mock.calls[0].arguments[1].headers.authorization, 'secret');
@@ -113,6 +137,8 @@ test('data visualisations falls back to saved values with a notice when live dat
   t.mock.method(globalThis, 'fetch', async () => { throw new Error('offline'); });
   const html = await component.main({ ...fallback, dataSource: liveSource });
   assert.deepEqual(readConfig(html).categories, ['2000']);
+  assert.match(html, /data-sq-field="categories\[0\]"/);
+  assert.match(html, /data-sq-field="series\[0\]\.name"/);
   assert.match(html, /<p class="data-visualisations__status" role="status">Live data is unavailable, so this shows saved data\.<\/p>/);
 
   const empty = await component.main({ dataSource: { ...liveSource, categoryField: 'bad"field' } });
@@ -131,7 +157,7 @@ test('data visualisations limits line and pie charts to one series and styles mu
   const line = await readOptions({ ...example, chartType: 'line' });
   assert.equal(line.series.length, 1);
   assert.equal(line.legend.enabled, false);
-  assert.match(await component.main({ ...example, chartType: 'line' }), /<thead><tr><td><\/td><th scope="col">Brisbane<\/th><\/tr>/);
+  assert.match(await component.main({ ...example, chartType: 'line' }), /<thead><tr><td><\/td><th scope="col" data-sq-field="series\[0\]\.name">Brisbane<\/th><\/tr>/);
 
   const multi = await readOptions({ ...example, chartType: 'multi-series-line' });
   assert.equal(multi.chart.type, 'line');

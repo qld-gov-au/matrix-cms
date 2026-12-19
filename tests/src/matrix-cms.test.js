@@ -31,9 +31,9 @@ test("pnpm-workspace.yaml includes the component service, nested patterns, packa
   for (const glob of ["component-service", "patterns/*", "packages/*", "tests"]) {
     assert.ok(globs.includes(glob), `pnpm-workspace.yaml should list "${glob}"`);
   }
-  const packages = new Set(workspacePackages().map(({ dir }) => dir));
+  const packages = new Map(workspacePackages().map(({ dir, name }) => [dir, name]));
   assert.ok(packages.has("component-service"), "the component service must be a workspace package");
-  assert.ok(packages.has("patterns/vue-chart"), "the Vue chart demo must be a workspace package");
+  assert.equal(packages.get("patterns/digitaldashboard"), "@matrix-cms/digitaldashboard");
 });
 
 test("pnpm-lock.yaml is committed", () => {

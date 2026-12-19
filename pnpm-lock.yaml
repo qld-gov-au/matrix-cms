@@ -53,14 +53,11 @@ importers:
         specifier: ^1.0.17
         version: 1.0.17
 
-  patterns/vue-chart:
+  patterns/digitaldashboard:
     dependencies:
       '@matrix-cms/highcharts':
         specifier: workspace:*
         version: link:../../packages/highcharts
-      '@matrix-cms/utils':
-        specifier: workspace:*
-        version: link:../../packages/utils
       vue:
         specifier: ^3.5.46
         version: 3.5.46

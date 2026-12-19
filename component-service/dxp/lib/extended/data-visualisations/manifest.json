@@ -4,7 +4,7 @@
   "namespace": "matrix-cms-data-visualisations",
   "displayName": "Data Visualisations",
   "description": "A themed Highcharts bar, column, line, multi-series line, area or pie chart, with optional live data from data.qld.gov.au and an accessible data table fallback",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "type": "edge",
   "mainFunction": "main",
   "icon": {
@@ -73,6 +73,9 @@
             "type": "string",
             "title": "Title",
             "default": "",
+            "ui:metadata": {
+              "inlineEditable": true
+            },
             "translatable": true
           },
           "subtitle": {
@@ -94,7 +97,10 @@
             "description": "X-axis labels, or slice names for pie charts. Replaced by live data when it loads",
             "items": {
               "type": "string",
-              "title": "Category"
+              "title": "Category",
+              "ui:metadata": {
+                "inlineEditable": true
+              }
             },
             "default": []
           },
@@ -112,6 +118,9 @@
                 "name": {
                   "type": "string",
                   "title": "Name",
+                  "ui:metadata": {
+                    "inlineEditable": true
+                  },
                   "translatable": true
                 },
                 "data": {
@@ -221,6 +230,9 @@
             "title": "Description",
             "description": "Caption shown below the chart",
             "default": "",
+            "ui:metadata": {
+              "inlineEditable": true
+            },
             "translatable": true
           }
         }

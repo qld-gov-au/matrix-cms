@@ -27,9 +27,9 @@ your own projects
 | **Matrix CMS** | Shared setup used by every project: workspace and build configuration, CI workflows, `tests/`, `docs/` pages about the tooling, and `packages/*` that are useful everywhere. |
 | **Your project** | Your applications and components: everything in `component-service/` and `patterns/`, your `README.md`, your own `docs/` pages, and any project-specific configuration. |
 
-Matrix CMS includes a [Vue chart demo](../patterns/vue-chart/) and a [Squiz component library](../component-service/). The [update steps](updating.md) show how to keep your project code when you pull in shared tooling changes.
+Matrix CMS includes the [Digital Projects Dashboard](../patterns/digitaldashboard/) example app and a [Squiz component library](../component-service/). The [update steps](updating.md) show how to keep your project code when you pull in shared tooling changes.
 
-After `pnpm install`, run `pnpm dev` at the root to start the independent tasks. The [Squiz preview](../component-service/README.md#running-the-dev-server) defaults to port 3300 and the [Vue chart demo](../patterns/vue-chart/README.md) runs its own Vite server, normally on port 5173. Use `pnpm --filter ./component-service dev` or `pnpm --filter ./patterns/vue-chart dev` to start only one.
+After `pnpm install`, run `pnpm dev` at the root to start the independent tasks. The [Squiz preview](../component-service/README.md#running-the-dev-server) defaults to port 3300 and the [Digital Projects Dashboard](../patterns/digitaldashboard/README.md) runs its own Vite server, normally on port 5173. Use `pnpm --filter ./component-service dev` or `pnpm --filter ./patterns/digitaldashboard dev` to start only one.
 
 ## 1. Create your project
 

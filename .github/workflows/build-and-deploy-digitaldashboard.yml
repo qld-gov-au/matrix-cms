@@ -1,0 +1,41 @@
+# Publishes JS only to the demo branch: development → dev, uat → uat, main → prod.
+# Runs on dashboard changes only. See patterns/digitaldashboard/README.md for filenames and embed setup.
+
+name: Build and deploy digitaldashboard
+
+on:
+  push:
+    branches: [development, uat, main]
+    paths:
+      - patterns/digitaldashboard/**
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-and-deploy-digitaldashboard-demo
+  queue: max
+
+jobs:
+  publish:
+    if: github.repository == 'qld-gov-au/matrix-cms'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Build dashboard bundle
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build --filter=./patterns/digitaldashboard
+      - name: Publish channel bundle to demo
+        env:
+          PUBLISH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash patterns/digitaldashboard/scripts/publish.sh \
+            "https://x-access-token:$PUBLISH_TOKEN@github.com/$GITHUB_REPOSITORY.git" \
+            "$GITHUB_REF_NAME" patterns/digitaldashboard/dist/digitaldashboard.js

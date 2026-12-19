@@ -6,7 +6,7 @@
 
 # Deploy DXP components from your terminal
 
-Use the Squiz CLI to publish built components to a DXP tenant, then add them to the component set your Matrix site uses. This guide uses an interactive login, not [GitHub Actions](workflow-examples.md#deploy-a-component-to-squiz-dxp).
+Use the Squiz CLI to publish built components to a DXP tenant, then add them to the component set your Matrix site uses. Component Service deployment in this repository is done from your terminal, not from GitHub Actions.
 
 ## 1. Log in and build
 

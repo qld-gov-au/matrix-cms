@@ -39,13 +39,13 @@ For just one workspace:
 
 ```bash
 pnpm --filter ./component-service dev    # Squiz UI at http://localhost:3300
-pnpm --filter ./patterns/vue-chart dev   # Vite at http://localhost:5173 by default
+pnpm --filter ./patterns/digitaldashboard dev # Vite at http://localhost:5173 by default
 ```
 
 ## Structure
 
 - `component-service/` — the [Squiz component library](component-service/README.md) and its local preview
-- `patterns/*` — independent apps such as the [Vue chart demo](patterns/vue-chart/README.md)
+- `patterns/*` — independent apps such as the [Digital Projects Dashboard](patterns/digitaldashboard/README.md)
 - `packages/*` — shared packages (Matrix CMS has an example, `packages/utils`; see [Creating a package](docs/packages.md))
 - `docs/` — documentation pages
 - `tests/` — standard tests and shared test helpers
@@ -62,5 +62,5 @@ pnpm --filter ./patterns/vue-chart dev   # Vite at http://localhost:5173 by defa
 - [Creating a package](docs/packages.md) — share code between apps
 - [Tests](docs/tests.md) — running tests, the standard checks and shared helpers
 - [Workflow examples](docs/workflow-examples.md) — publishing build output to a branch or another repository
-- [Deploying the demo to GitHub Pages](docs/deploy-to-github-pages.md) — setting up GitHub Pages for the demo app
+- [Serving the dashboard embed with GitHub Pages](docs/deploy-to-github-pages.md) — hosting the JavaScript asset
 - [Highcharts](docs/highcharts.md) — the `@matrix-cms/highcharts` chart wrapper
