@@ -107,7 +107,7 @@ Line, Bar, Column, Area, Pie, Scatter, Bubble, Heatmap, TreeMap, and all other H
 For complete documentation, examples, and framework integration guides, see:
 
 - Main Documentation: `docs/highcharts.md`
-- Working Examples: [`patterns/vue-chart/src/highcharts-examples.js`](../../patterns/vue-chart/src/highcharts-examples.js)
+- Dashboard example: [project status bars](../../patterns/digitaldashboard/src/projects.js)
 - Official Highcharts Docs: https://www.highcharts.com/docs
 
 ## Testing

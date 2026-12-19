@@ -38,8 +38,8 @@ Narrow the scope while iterating, then run the full `pnpm test` before finishing
 ```bash
 pnpm --filter ./component-service test        # component library + its components
 pnpm --filter @matrix-cms/utils test           # one package
-cd component-service && node --import ./scripts/hbs-register.js --test dxp/lib/core/accordion/main.test.js   # one file
-pnpm build --filter=./patterns/vue-chart       # one app and the packages it uses
+cd component-service && node --test dxp/lib/core/accordion/main.test.js   # one file
+pnpm build --filter=./patterns/digitaldashboard # one app and the packages it uses
 ```
 
 ## Repository map
@@ -54,7 +54,7 @@ pnpm build --filter=./patterns/vue-chart       # one app and the packages it use
 | `packages/highcharts/` | Highcharts wrapper and token-driven theme | `@matrix-cms/highcharts` |
 | `packages/design-tokens/` | Figma token exports (`tokens/{Light,Dark}.tokens.json`) | `@matrix-cms/design-tokens` |
 | `packages/pattern-styles/` | Shared SCSS variables and mixins | `@matrix-cms/pattern-styles` |
-| `patterns/*` | Independent Vite apps, e.g. `patterns/vue-chart` | `@matrix-cms/demo` |
+| `patterns/*` | Independent Vite apps, e.g. `patterns/digitaldashboard` | `@matrix-cms/digitaldashboard` |
 | `tests/` | Monorepo integrity and docs tests, shared helpers | `@matrix-cms/tests` |
 | `docs/` | One topic per page, indexed from `README.md` | — |
 | `.github/workflows/` | Live CI; `examples/` holds templates that don't run until copied | — |

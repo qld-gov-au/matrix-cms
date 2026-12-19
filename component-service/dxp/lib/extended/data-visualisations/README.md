@@ -28,6 +28,10 @@ Hidden series stay in the content, so switching from `line` back to `multi-serie
 | `series` | `{ name, data: number[] }`, one value per category | `[]` |
 | `dataSource` | live data settings, see [Live data](#live-data) | empty |
 
+## Inline editing
+
+The saved title, description, series names and category labels are marked with `data-sq-field` in the component output. The series and category fields are marked only when saved values are being rendered; successful live-data results are not mapped back to saved fields. The chart itself is rendered by Highcharts, so its SVG text is not directly inline-editable. The title, series names and categories are marked in the accessible data table, which is visually hidden after the chart mounts; the description remains visible.
+
 ## Live data
 
 Set `dataSource` to chart a [data.qld.gov.au](https://www.data.qld.gov.au) DataStore resource. `main()` counts rows on the server with `datastore_search_sql` when the component renders, so the table and chart arrive with current values. A raw `datastore_search` can't do this, because it returns individual records rather than totals.
