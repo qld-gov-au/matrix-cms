@@ -1,0 +1,42 @@
+{
+  "theme": "light",
+  "palette": "categorical",
+  "showLegend": false,
+  "showDataLabels": false,
+  "subtitle": "Queensland road crashes, data.qld.gov.au",
+  "chartType": "column",
+  "title": "Crashes by police region",
+  "yAxisTitle": "Crashes",
+  "categories": [
+    "Brisbane",
+    "North Coast",
+    "South Eastern",
+    "Southern",
+    "Central",
+    "Far Northern",
+    "Northern",
+    "Unknown"
+  ],
+  "series": [
+    {
+      "name": "Crashes",
+      "data": [
+        125081,
+        80638,
+        76780,
+        53225,
+        37932,
+        25176,
+        23650,
+        598
+      ]
+    }
+  ],
+  "description": "Live from the Queensland Government open data portal. Saved values are shown if the feed is unavailable.",
+  "dataSource": {
+    "resourceId": "e88943c0-5968-4972-a15f-38e120d72ec0",
+    "categoryField": "Loc_Police_Region",
+    "seriesName": "Crashes",
+    "sort": "value"
+  }
+}

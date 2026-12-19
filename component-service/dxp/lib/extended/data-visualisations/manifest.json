@@ -3,8 +3,8 @@
   "name": "data-visualisations",
   "namespace": "matrix-cms-data-visualisations",
   "displayName": "Data Visualisations",
-  "description": "A themed Highcharts bar, column, line, multi-series line, area or pie chart with an accessible data table fallback",
-  "version": "1.1.0",
+  "description": "A themed Highcharts bar, column, line, multi-series line, area or pie chart, with optional live data from data.qld.gov.au and an accessible data table fallback",
+  "version": "1.2.0",
   "type": "edge",
   "mainFunction": "main",
   "icon": {
@@ -20,9 +20,7 @@
       "entry": "main.js",
       "input": {
         "type": "object",
-        "required": [
-          "series"
-        ],
+        "required": [],
         "properties": {
           "chartType": {
             "type": "string",
@@ -93,7 +91,7 @@
           "categories": {
             "type": "array",
             "title": "Categories",
-            "description": "X-axis labels, or slice names for pie charts",
+            "description": "X-axis labels, or slice names for pie charts. Replaced by live data when it loads",
             "items": {
               "type": "string",
               "title": "Category"
@@ -127,7 +125,96 @@
                 }
               }
             },
-            "default": []
+            "default": [],
+            "description": "Values to chart. With live data, these are the saved values shown if the feed is unavailable"
+          },
+          "dataSource": {
+            "type": "object",
+            "title": "Live data (data.qld.gov.au)",
+            "description": "Counts rows in a DataStore resource. Leave the resource ID empty to use the categories and series above",
+            "required": [],
+            "properties": {
+              "resourceId": {
+                "type": "string",
+                "title": "Resource ID",
+                "description": "DataStore resource UUID, from the resource page URL",
+                "default": ""
+              },
+              "categoryField": {
+                "type": "string",
+                "title": "Category column",
+                "description": "Column to group rows by, e.g. Crash_Year",
+                "default": ""
+              },
+              "seriesField": {
+                "type": "string",
+                "title": "Series column",
+                "description": "Optional column that splits each category into series, e.g. Crash_Severity",
+                "default": ""
+              },
+              "seriesValues": {
+                "type": "array",
+                "title": "Series values",
+                "description": "Series column values to include, in order. Leave empty for all",
+                "items": {
+                  "type": "string",
+                  "title": "Value"
+                },
+                "default": []
+              },
+              "seriesName": {
+                "type": "string",
+                "title": "Series name",
+                "description": "Name of the single series when no series column is set",
+                "default": "Count"
+              },
+              "filters": {
+                "type": "array",
+                "title": "Filters",
+                "description": "Only count rows where each column has one of the listed values",
+                "items": {
+                  "type": "object",
+                  "title": "Filter",
+                  "required": [
+                    "field",
+                    "values"
+                  ],
+                  "properties": {
+                    "field": {
+                      "type": "string",
+                      "title": "Column"
+                    },
+                    "values": {
+                      "type": "array",
+                      "title": "Values",
+                      "items": {
+                        "type": "string",
+                        "title": "Value"
+                      }
+                    }
+                  }
+                },
+                "default": []
+              },
+              "sort": {
+                "type": "string",
+                "title": "Sort categories by",
+                "enum": [
+                  "category",
+                  "value"
+                ],
+                "default": "category",
+                "description": "Category name, or total value from highest to lowest"
+              },
+              "limit": {
+                "type": "integer",
+                "title": "Maximum categories",
+                "description": "0 shows every category, e.g. 10 for a top 10",
+                "minimum": 0,
+                "default": 0
+              }
+            },
+            "default": {}
           },
           "description": {
             "type": "string",
@@ -143,6 +230,12 @@
       }
     }
   ],
+  "environment": [
+    {
+      "name": "DATA_QLD_API_TOKEN",
+      "required": false
+    }
+  ],
   "previews": {
     "default": {
       "functionData": {
@@ -150,32 +243,6 @@
           "inputData": {
             "type": "file",
             "path": "example.data.json"
-          },
-          "wrapper": {
-            "path": "preview.html"
-          }
-        }
-      }
-    },
-    "bar": {
-      "functionData": {
-        "main": {
-          "inputData": {
-            "type": "file",
-            "path": "previews/bar.json"
-          },
-          "wrapper": {
-            "path": "preview.html"
-          }
-        }
-      }
-    },
-    "column-dark": {
-      "functionData": {
-        "main": {
-          "inputData": {
-            "type": "file",
-            "path": "previews/column-dark.json"
           },
           "wrapper": {
             "path": "preview.html"
@@ -196,12 +263,51 @@
         }
       }
     },
-    "pie-monochromatic": {
+    "pie": {
       "functionData": {
         "main": {
           "inputData": {
             "type": "file",
             "path": "previews/pie.json"
+          },
+          "wrapper": {
+            "path": "preview.html"
+          }
+        }
+      }
+    },
+    "column": {
+      "functionData": {
+        "main": {
+          "inputData": {
+            "type": "file",
+            "path": "previews/column.json"
+          },
+          "wrapper": {
+            "path": "preview.html"
+          }
+        }
+      }
+    },
+    "multi-series-line": {
+      "functionData": {
+        "main": {
+          "inputData": {
+            "type": "file",
+            "path": "previews/multi-series-line.json"
+          },
+          "wrapper": {
+            "path": "preview.html"
+          }
+        }
+      }
+    },
+    "bar": {
+      "functionData": {
+        "main": {
+          "inputData": {
+            "type": "file",
+            "path": "previews/bar.json"
           },
           "wrapper": {
             "path": "preview.html"

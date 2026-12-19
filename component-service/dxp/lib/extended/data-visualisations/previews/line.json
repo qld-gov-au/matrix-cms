@@ -1,46 +1,83 @@
 {
-  "chartType": "line",
   "theme": "light",
   "palette": "categorical",
   "showLegend": true,
   "showDataLabels": false,
-  "title": "Brisbane visitors by quarter",
-  "subtitle": "2025 financial year",
-  "yAxisTitle": "Visitors",
+  "subtitle": "Queensland road crashes, data.qld.gov.au",
+  "chartType": "line",
+  "title": "Fatal crashes by year",
+  "yAxisTitle": "Fatal crashes",
   "categories": [
-    "Q1",
-    "Q2",
-    "Q3",
-    "Q4"
+    "2001",
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
   ],
   "series": [
     {
-      "name": "Brisbane",
+      "name": "Fatal crashes",
       "data": [
-        1200,
-        1500,
-        1800,
-        1650
-      ]
-    },
-    {
-      "name": "Cairns",
-      "data": [
-        800,
-        950,
-        1100,
-        1020
-      ]
-    },
-    {
-      "name": "Gold Coast",
-      "data": [
-        1500,
-        1700,
-        2100,
-        1900
+        296,
+        283,
+        284,
+        289,
+        296,
+        313,
+        338,
+        294,
+        296,
+        236,
+        227,
+        255,
+        246,
+        199,
+        220,
+        238,
+        227,
+        224,
+        199,
+        251,
+        247,
+        274,
+        260,
+        272,
+        283
       ]
     }
   ],
-  "description": "Quarterly visitor numbers for Brisbane."
+  "description": "Live from the Queensland Government open data portal. Saved values are shown if the feed is unavailable.",
+  "dataSource": {
+    "resourceId": "e88943c0-5968-4972-a15f-38e120d72ec0",
+    "categoryField": "Crash_Year",
+    "seriesName": "Fatal crashes",
+    "filters": [
+      {
+        "field": "Crash_Severity",
+        "values": [
+          "Fatal"
+        ]
+      }
+    ]
+  }
 }

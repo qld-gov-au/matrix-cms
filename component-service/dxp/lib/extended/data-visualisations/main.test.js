@@ -2,9 +2,20 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
 import { getPalette, getTheme } from '@matrix-cms/highcharts/theme';
+import { buildQuery } from './data-source.js';
 import component, { DataVisualisations } from './main.js';
 
-const example = JSON.parse(fs.readFileSync(new URL('./example.data.json', import.meta.url), 'utf8'));
+// Static fixture; the shipped example and previews use live crash data.
+const example = {
+  chartType: 'multi-series-line',
+  title: 'Visitors by quarter',
+  categories: ['Q1', 'Q2', 'Q3', 'Q4'],
+  series: [
+    { name: 'Brisbane', data: [1200, 1500, 1800, 1650] },
+    { name: 'Cairns', data: [800, 950, 1100, 1020] },
+    { name: 'Gold Coast', data: [1500, 1700, 2100, 1900] }
+  ]
+};
 
 const readEmbedded = (html) => JSON.parse(html.match(/<script type="application\/json"[^>]*>(.*?)<\/script>/s)[1]);
 const readConfig = (html) => readEmbedded(html).config;
@@ -81,6 +92,41 @@ test('data visualisations applies the chosen theme and palette', async () => {
   assert.ok(mono.colors.every((colour) => getPalette('light').monochromatic.slice(4).includes(colour)));
 });
 
+const liveSource = { resourceId: 'e88943c0-5968-4972-a15f-38e120d72ec0', categoryField: 'Crash_Year', seriesName: 'Crashes' };
+const fallback = { categories: ['2000'], series: [{ name: 'Saved', data: [1] }] };
+
+test('data visualisations renders live data in place of saved values, with the token from info.env', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ success: true, result: { records: [{ category: '2004', value: 25 }, { category: '<script>x</script>', value: 3 }] } })
+  );
+  const html = await component.main({ ...fallback, dataSource: liveSource }, { env: { DATA_QLD_API_TOKEN: 'secret' } });
+
+  assert.deepEqual(readConfig(html).categories, ['<script>x</script>', '2004']);
+  assert.deepEqual(readConfig(html).series, [{ name: 'Crashes', data: [3, 25] }]);
+  assert.match(html, /<th scope="row">2004<\/th><td>25<\/td>/);
+  assert.equal(html.match(/<script/g).length, 1);
+  assert.doesNotMatch(html, /secret|data-visualisations__status/);
+  assert.equal(fetch.mock.calls[0].arguments[1].headers.authorization, 'secret');
+});
+
+test('data visualisations falls back to saved values with a notice when live data fails', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => { throw new Error('offline'); });
+  const html = await component.main({ ...fallback, dataSource: liveSource });
+  assert.deepEqual(readConfig(html).categories, ['2000']);
+  assert.match(html, /<p class="data-visualisations__status" role="status">Live data is unavailable, so this shows saved data\.<\/p>/);
+
+  const empty = await component.main({ dataSource: { ...liveSource, categoryField: 'bad"field' } });
+  assert.deepEqual(readConfig(empty).series, []);
+  assert.match(empty, /role="status">Live data is currently unavailable\.<\/p>/);
+});
+
+test('data visualisations skips the request when no resource ID is set', async (t) => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => { throw new Error('should not be called'); });
+  const html = await component.main({ ...fallback, dataSource: { resourceId: '', categoryField: 'Crash_Year' } });
+  assert.equal(fetch.mock.callCount(), 0);
+  assert.doesNotMatch(html, /data-visualisations__status/);
+});
+
 test('data visualisations limits line and pie charts to one series and styles multi-series lines', async () => {
   const line = await readOptions({ ...example, chartType: 'line' });
   assert.equal(line.series.length, 1);
@@ -100,4 +146,15 @@ test('data visualisations limits line and pie charts to one series and styles mu
   const area = await readOptions({ ...example, chartType: 'area' });
   assert.equal(area.chart.type, 'area');
   assert.equal(area.series.length, 3);
+});
+
+test('the example and every preview query live data with saved values to fall back on', () => {
+  const manifest = JSON.parse(fs.readFileSync(new URL('./manifest.json', import.meta.url), 'utf8'));
+  const files = Object.values(manifest.previews).map(({ functionData }) => functionData.main.inputData.path);
+  assert.ok(files.includes('example.data.json'));
+  for (const file of files) {
+    const input = JSON.parse(fs.readFileSync(new URL(`./${file}`, import.meta.url), 'utf8'));
+    assert.doesNotThrow(() => buildQuery(input.dataSource), file);
+    assert.ok(input.categories.length > 0 && input.series.length > 0, `${file} needs saved categories and series`);
+  }
 });
