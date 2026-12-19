@@ -24,12 +24,18 @@ importers:
         specifier: workspace:*
         version: link:../packages/utils
     devDependencies:
+      '@qld-gov-au/qgds-bootstrap5':
+        specifier: 2.4.9
+        version: 2.4.9(@popperjs/core@2.11.8)(typescript@5.8.3)
       '@squiz/dxp-cli-next':
         specifier: ^5.37.0
         version: 5.37.0
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
+      handlebars:
+        specifier: 4.7.10
+        version: 4.7.10
       sass:
         specifier: ^1.70.0
         version: 1.108.2
@@ -53,21 +59,18 @@ importers:
         specifier: ^1.0.17
         version: 1.0.17
 
-  patterns/vue-chart:
+  patterns/digitaldashboard:
     dependencies:
       '@matrix-cms/highcharts':
         specifier: workspace:*
         version: link:../../packages/highcharts
-      '@matrix-cms/utils':
-        specifier: workspace:*
-        version: link:../../packages/utils
       vue:
         specifier: ^3.5.46
-        version: 3.5.46
+        version: 3.5.46(typescript@5.8.3)
     devDependencies:
       '@vitejs/plugin-vue':
         specifier: ^6.0.11
-        version: 6.1.1(vite@8.4.1(esbuild@0.28.2)(sass@1.108.2))(vue@3.5.46)
+        version: 6.1.1(vite@8.4.1(esbuild@0.28.2)(sass@1.108.2))(vue@3.5.46(typescript@5.8.3))
       vite:
         specifier: ^8.4.0
         version: 8.4.1(esbuild@0.28.2)(sass@1.108.2)
@@ -533,6 +536,9 @@ packages:
     resolution: {integrity: sha512-//0sR/cow/s4ICQaYoAobOl4aU8cjU6x/V24V7XkKotb9+O+3zySIYp146vpaobYHnxa4pZX8NkV54Z5AwbDKA==}
     engines: {node: '>=12'}
 
+  '@popperjs/core@2.11.8':
+    resolution: {integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==}
+
   '@poppinss/colors@4.1.6':
     resolution: {integrity: sha512-H9xkIdFswbS8n1d6vmRd8+c10t2Qe+rZITbbDHHkQixH5+2x1FDGmi/0K+WgWiqQFKPSlIYB7jlH6Kpfn6Fleg==}
 
@@ -541,6 +547,12 @@ packages:
 
   '@poppinss/exception@1.2.3':
     resolution: {integrity: sha512-dCED+QRChTVatE9ibtoaxc+WkdzOSjYTKi/+uacHWIsfodVfpsueo3+DKpgU5Px8qXjgmXkSvhXvSCz3fnP9lw==}
+
+  '@qld-gov-au/qgds-bootstrap5@2.4.9':
+    resolution: {integrity: sha512-HRYp1lZIugZ6JTNyv89rcHjM5L/RsGn2TfM9TCrytrj2dYPHsguEK+Uv72GklffWXtMdyB7GSeVF9YXRpguAXA==}
+    engines: {node: '>=22.0.0'}
+    peerDependencies:
+      typescript: '>=5.0.0 <5.9.0'
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
     resolution: {integrity: sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==}
@@ -734,6 +746,11 @@ packages:
   atomically@2.1.1:
     resolution: {integrity: sha512-P4w9o2dqARji6P7MHprklbfiArZAWvo07yW7qs3pdljb3BWr12FIB7W+p0zJiuiVsUpRO0iZn1kFFcpPegg0tQ==}
 
+  bootstrap@5.3.9:
+    resolution: {integrity: sha512-20cU0rcfw8WdxtVbmfU+xT2EjvVTw9Ror/h1Qvd7DXCujRg8OO9mdBCsmTHdJFf3BuadmBNJtgIuUXsBqSkk/w==}
+    peerDependencies:
+      '@popperjs/core': ^2.11.8
+
   boxen@8.0.1:
     resolution: {integrity: sha512-F3PH5k5juxom4xktynS7MoFY+NUWH5LC4CnH11YB8NPew+HLpmBLCybSAEyb2F+4pRXhuhWqFesoQd6DAyc2hw==}
     engines: {node: '>=18'}
@@ -838,6 +855,11 @@ packages:
 
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
+
+  handlebars@4.7.10:
+    resolution: {integrity: sha512-P5VJMVM7qgBn6vjXMw8WG9uVI+ncf2pi72j4de4yz5ZULLj2RGqLYaKOYGsgyrViQ0tePOVlN1tDCCXXtFqXKg==}
+    engines: {node: '>=0.4.7'}
+    hasBin: true
 
   highcharts@12.6.2:
     resolution: {integrity: sha512-I089uxv6AN2+qIQGhOSzFMjZJFnW+TAuP3WaEj1qRrH7XN3UR8wYzPsoIYX1sDTdQiHl4KJwGd+4bAwhaF1/3w==}
@@ -993,6 +1015,9 @@ packages:
     cpu: [x64, arm64]
     os: [win32]
 
+  neo-async@2.6.2:
+    resolution: {integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==}
+
   node-addon-api@7.1.1:
     resolution: {integrity: sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==}
 
@@ -1057,6 +1082,10 @@ packages:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
     engines: {node: '>=6.0.0'}
 
+  source-map@0.6.1:
+    resolution: {integrity: sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==}
+    engines: {node: '>=0.10.0'}
+
   string-width@4.2.3:
     resolution: {integrity: sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==}
     engines: {node: '>=8'}
@@ -1101,6 +1130,16 @@ packages:
   type-fest@4.41.0:
     resolution: {integrity: sha512-TeTSQ6H5YHvpqVwBRcnLDCBnDOHWYu7IvGbHT6N8AOymcr9PJGjc1GTtiWZTYg0NCgYwvnYWEkVChQAr9bjfwA==}
     engines: {node: '>=16'}
+
+  typescript@5.8.3:
+    resolution: {integrity: sha512-p1diW6TqL9L07nNxvRMM7hMMw4c5XOo/1ibL4aAIGmSAt9slTE1Xgw5KWuof2uTOvCg9BY7ZRi+GaF+7sfgPeQ==}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
+  uglify-js@3.19.3:
+    resolution: {integrity: sha512-v3Xu+yuwBXisp6QYTcH4UbH+xYJXqnq2m/LtQVWKWzYc1iehYnLixoQDN9FH6/j9/oybfd6W9Ghwkl8+UMKTKQ==}
+    engines: {node: '>=0.8.0'}
+    hasBin: true
 
   undici@7.28.0:
     resolution: {integrity: sha512-cRZYrTDwWznlnRiPjggAGxZXanty6M8RV1ff8Wm4LWXBp7/IG8v5DnOm74DtUBp9OONpK75YlPnIjQqX0dBDtA==}
@@ -1167,6 +1206,9 @@ packages:
   widest-line@5.0.0:
     resolution: {integrity: sha512-c9bZp7b5YtRj2wOe6dlj32MK+Bx/M/d+9VB2SHM1OtsUHR0aV0tdP6DWh/iMt0kWi1t5g1Iudu6hQRNd1A4PVA==}
     engines: {node: '>=18'}
+
+  wordwrap@1.0.0:
+    resolution: {integrity: sha512-gvVzJFlPycKc5dZN4yPkP8w7Dc37BtP1yczEneOb4uq34pXZcvrtRTmWV8W+Ume+XCxKgbjM+nevkyFPMybd4Q==}
 
   workerd@1.20260730.1:
     resolution: {integrity: sha512-zmfNIjwYSWFY5chGBOjWtH3xAE7p97FTC6vR4Ep98290ho6AeAR/NVcBD274YCLEUYzqm8yxdtZlxMybU8a3jA==}
@@ -1507,6 +1549,8 @@ snapshots:
       '@pnpm/network.ca-file': 1.0.2
       config-chain: 1.1.13
 
+  '@popperjs/core@2.11.8': {}
+
   '@poppinss/colors@4.1.6':
     dependencies:
       kleur: 4.1.5
@@ -1518,6 +1562,13 @@ snapshots:
       supports-color: 10.2.2
 
   '@poppinss/exception@1.2.3': {}
+
+  '@qld-gov-au/qgds-bootstrap5@2.4.9(@popperjs/core@2.11.8)(typescript@5.8.3)':
+    dependencies:
+      bootstrap: 5.3.9(@popperjs/core@2.11.8)
+      typescript: 5.8.3
+    transitivePeerDependencies:
+      - '@popperjs/core'
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
     optional: true
@@ -1602,11 +1653,11 @@ snapshots:
   '@turbo/windows-arm64@2.10.7':
     optional: true
 
-  '@vitejs/plugin-vue@6.1.1(vite@8.4.1(esbuild@0.28.2)(sass@1.108.2))(vue@3.5.46)':
+  '@vitejs/plugin-vue@6.1.1(vite@8.4.1(esbuild@0.28.2)(sass@1.108.2))(vue@3.5.46(typescript@5.8.3))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
       vite: 8.4.1(esbuild@0.28.2)(sass@1.108.2)
-      vue: 3.5.46
+      vue: 3.5.46(typescript@5.8.3)
 
   '@vue/compiler-core@3.5.46':
     dependencies:
@@ -1676,6 +1727,10 @@ snapshots:
     dependencies:
       stubborn-fs: 2.0.0
       when-exit: 2.1.5
+
+  bootstrap@5.3.9(@popperjs/core@2.11.8):
+    dependencies:
+      '@popperjs/core': 2.11.8
 
   boxen@8.0.1:
     dependencies:
@@ -1783,6 +1838,15 @@ snapshots:
   graceful-fs@4.2.10: {}
 
   graceful-fs@4.2.12: {}
+
+  handlebars@4.7.10:
+    dependencies:
+      minimist: 1.2.8
+      neo-async: 2.6.2
+      source-map: 0.6.1
+      wordwrap: 1.0.0
+    optionalDependencies:
+      uglify-js: 3.19.3
 
   highcharts@12.6.2: {}
 
@@ -1893,6 +1957,8 @@ snapshots:
   napi-windows-process-start-time@0.1.0:
     optional: true
 
+  neo-async@2.6.2: {}
+
   node-addon-api@7.1.1:
     optional: true
 
@@ -2002,6 +2068,8 @@ snapshots:
 
   source-map-js@1.3.0: {}
 
+  source-map@0.6.1: {}
+
   string-width@4.2.3:
     dependencies:
       emoji-regex: 8.0.0
@@ -2051,6 +2119,11 @@ snapshots:
 
   type-fest@4.41.0: {}
 
+  typescript@5.8.3: {}
+
+  uglify-js@3.19.3:
+    optional: true
+
   undici@7.28.0: {}
 
   update-notifier@7.3.1:
@@ -2079,19 +2152,23 @@ snapshots:
       napi-windows-process-start-time: 0.1.0
       sass: 1.108.2
 
-  vue@3.5.46:
+  vue@3.5.46(typescript@5.8.3):
     dependencies:
       '@vue/compiler-dom': 3.5.46
       '@vue/compiler-sfc': 3.5.46
       '@vue/runtime-dom': 3.5.46
       '@vue/server-renderer': 3.5.46
       '@vue/shared': 3.5.46
+    optionalDependencies:
+      typescript: 5.8.3
 
   when-exit@2.1.5: {}
 
   widest-line@5.0.0:
     dependencies:
       string-width: 7.2.0
+
+  wordwrap@1.0.0: {}
 
   workerd@1.20260730.1:
     optionalDependencies:

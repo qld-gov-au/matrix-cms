@@ -1,11 +1,12 @@
 # Example: build and deploy a Squiz DXP Component Service component.
 #
-# To use it:
+# Reference only in this repository. Do not enable it here.
+# In a repository where CI deployment to Squiz DXP is supported:
 #   1. Copy this file to .github/workflows/ (files in examples/ don't run).
 #   2. Create a GitHub Actions environment named "component-service".
 #   3. Add SQUIZ_DXP_API_TOKEN as an environment secret, and set
 #      SQUIZ_DXP_TENANT_ID and DXP_BASE_URL as environment variables.
-#   4. Set app-dir and, if needed, dist-dir under `with:` below.
+#   4. Set APP_DIR and DIST_DIR below.
 #   5. Restrict the environment to trusted branches and require approval if needed.
 #
 # The output directory must contain a manifest.json supported by the DXP CLI.
@@ -19,16 +20,50 @@ on:
 permissions:
   contents: read
 
+env:
+  APP_DIR: component-service
+  DIST_DIR: component-service/dist/components/data-visualisations
+
 concurrency:
   group: component-service-${{ vars.SQUIZ_DXP_TENANT_ID || 'unconfigured' }}
   cancel-in-progress: false
 
 jobs:
   deploy:
-    uses: ./.github/workflows/build-and-publish.yml
-    with:
-      app-dir: component-service
-      dist-dir: component-service/dist/components/data-visualisations
-      component-environment: component-service
-    secrets:
-      SQUIZ_DXP_API_TOKEN: ${{ secrets.SQUIZ_DXP_API_TOKEN }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: component-service
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Build app
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec turbo run build --filter="./$APP_DIR"
+
+      - name: Check deployment configuration and component manifest
+        env: &dxp-config
+          DXP_BASE_URL: ${{ vars.DXP_BASE_URL }}
+          SQUIZ_DXP_TENANT_ID: ${{ vars.SQUIZ_DXP_TENANT_ID }}
+          SQUIZ_DXP_API_TOKEN: ${{ secrets.SQUIZ_DXP_API_TOKEN }}
+        run: |
+          test -n "$SQUIZ_DXP_TENANT_ID" || { echo "::error::Set SQUIZ_DXP_TENANT_ID in the deployment environment."; exit 1; }
+          test -n "$DXP_BASE_URL" || { echo "::error::Set DXP_BASE_URL in the deployment environment."; exit 1; }
+          test -n "$SQUIZ_DXP_API_TOKEN" || { echo "::error::Add SQUIZ_DXP_API_TOKEN as a secret in the deployment environment."; exit 1; }
+          test -d "$DIST_DIR" || { echo "::error::Component directory not found: $DIST_DIR"; exit 1; }
+          test -f "$DIST_DIR/manifest.json" || { echo "::error::No manifest.json found in $DIST_DIR"; exit 1; }
+
+      - name: Install DXP CLI
+        run: npm install --global @squiz/dxp-cli-next@5.37.0
+
+      - name: Validate component
+        env: *dxp-config
+        run: dxp-next cmp deploy "$DIST_DIR" --dry-run
+
+      - name: Deploy component
+        env: *dxp-config
+        run: dxp-next cmp deploy "$DIST_DIR" --version-tag "$GITHUB_SHA"

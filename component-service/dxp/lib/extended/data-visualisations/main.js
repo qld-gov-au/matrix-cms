@@ -18,6 +18,7 @@ const CHART_SELECTOR = '.data-visualisations__chart';
 const asText = (value) => (value == null ? '' : String(value));
 const asBoolean = (value, fallback) => (value == null || value === '' ? fallback : value === true || value === 'true');
 const pick = (value, allowed) => (allowed.includes(value) ? value : allowed[0]);
+const sqField = (path) => (path ? ` data-sq-field="${xssSafeContent(path)}"` : '');
 
 export function normaliseChart({
   chartType = 'column',
@@ -129,19 +130,23 @@ function serialise(value) {
   );
 }
 
-function renderTable(config) {
+function renderTable(config, input, editable) {
   const { title, categories } = config;
   const series = visibleSeries(config);
   const rows = Math.max(categories.length, ...series.map(({ data }) => data.length), 0);
-  const header = series.map(({ name }) => `<th scope="col">${xssSafeContent(name)}</th>`).join('');
+  const header = series.map(({ name }, index) => {
+    const field = editable && asText(input.series?.[index]?.name) ? `series[${index}].name` : '';
+    return `<th scope="col"${sqField(field)}>${xssSafeContent(name)}</th>`;
+  }).join('');
   const body = Array.from({ length: rows }, (_, row) => {
     const label = categories[row] ?? `${row + 1}`;
     const cells = series.map(({ data }) => `<td>${data[row] ?? ''}</td>`).join('');
-    return `<tr><th scope="row">${xssSafeContent(label)}</th>${cells}</tr>`;
+    const field = editable && row < categories.length ? `categories[${row}]` : '';
+    return `<tr><th scope="row"${sqField(field)}>${xssSafeContent(label)}</th>${cells}</tr>`;
   }).join('');
 
   return `<table class="data-visualisations__table">
-        ${title ? `<caption>${xssSafeContent(title)}</caption>` : ''}
+        ${title ? `<caption${sqField('title')}>${xssSafeContent(title)}</caption>` : ''}
         <thead><tr><td></td>${header}</tr></thead>
         <tbody>${body}</tbody>
       </table>`;
@@ -149,23 +154,29 @@ function renderTable(config) {
 
 // Live data replaces the saved categories and series; if it fails, the saved values are shown with a notice.
 async function withLiveData(input, info) {
-  if (!input.dataSource?.resourceId) return { input };
+  if (!input.dataSource?.resourceId) return { input, liveData: false };
   try {
     const live = await fetchChartData(input.dataSource, { token: info?.env?.DATA_QLD_API_TOKEN });
-    return { input: { ...input, ...live } };
+    return { input: { ...input, ...live }, liveData: true };
   } catch {
     const saved = Array.isArray(input.series) && input.series.length > 0;
-    return { input, notice: saved ? 'Live data is unavailable, so this shows saved data.' : 'Live data is currently unavailable.' };
+    return {
+      input,
+      liveData: false,
+      notice: saved ? 'Live data is unavailable, so this shows saved data.' : 'Live data is currently unavailable.'
+    };
   }
 }
 
 // DXP Export - called by Squiz DXP platform
 export default {
   async main(rawInput = {}, info = {}) {
-    const { input, notice } = await withLiveData(rawInput, info);
+    const { input, notice, liveData } = await withLiveData(rawInput, info);
     const config = normaliseChart(input);
     const status = notice ? `<p class="data-visualisations__status" role="status">${notice}</p>` : '';
-    const description = input.description ? `<figcaption class="data-visualisations__description">${xssSafeContent(input.description)}</figcaption>` : '';
+    const description = input.description
+      ? `<figcaption class="data-visualisations__description"${sqField('description')}>${xssSafeContent(input.description)}</figcaption>`
+      : '';
 
     // `options` is ready for Highcharts.chart(); `config` lets the browser class re-render after updates.
     return `
@@ -173,7 +184,7 @@ export default {
         <div class="data-visualisations__chart" aria-hidden="true"></div>
         <script type="application/json" class="data-visualisations__config">${serialise({ config, options: toChartOptions(config) })}</script>
         ${status}
-        ${renderTable(config)}
+        ${renderTable(config, rawInput, !liveData)}
         ${description}
       </figure>
     `;

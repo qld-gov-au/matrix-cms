@@ -10,7 +10,7 @@
     "lint": "eslint . --ext .js",
     "scaffold": "node scripts/scaffold.js",
     "deploy": "node scripts/login.js",
-    "test": "node --test"
+    "test": "node --import ./scripts/hbs-register.js --test"
   },
   "dependencies": {
     "@matrix-cms/highcharts": "workspace:*",
@@ -18,8 +18,10 @@
     "@matrix-cms/utils": "workspace:*"
   },
   "devDependencies": {
+    "@qld-gov-au/qgds-bootstrap5": "2.4.9",
     "@squiz/dxp-cli-next": "^5.37.0",
     "esbuild": "^0.28.2",
+    "handlebars": "4.7.10",
     "sass": "^1.70.0"
   },
   "keywords": [

@@ -8,7 +8,7 @@
 
 An app is something you run or deploy, such as a website. Each app lives in its own folder under [`patterns/`](../patterns/). Turborepo discovers these packages from `pnpm-workspace.yaml`. Each app's dev task is separate from the Squiz preview in `component-service/`.
 
-The [Vue chart demo](../patterns/vue-chart/) is an example. Adapt it in your fork, or use the steps below to add another app.
+The [Digital Projects Dashboard](../patterns/digitaldashboard/) is an example. Adapt it in your fork, or use the steps below to add another app.
 
 ## 1. Create the app
 
@@ -20,7 +20,7 @@ pnpm create vite@latest patterns/web --template vue --no-interactive
 
 This creates a [Vite](https://vite.dev/) app using Vue. For something else, change the template, for example `--template react`, or `--template vanilla` for plain JavaScript with no framework. Run it without `--template` and `--no-interactive` to pick one from a list.
 
-Your page goes in `src/App.vue`. See the [demo's `App.vue`](../patterns/vue-chart/src/App.vue) for an example.
+Your page goes in `src/App.vue`. See the [dashboard's `App.vue`](../patterns/digitaldashboard/src/App.vue) for an example.
 
 ## 2. Tidy it up
 
@@ -32,7 +32,7 @@ Your page goes in `src/App.vue`. See the [demo's `App.vue`](../patterns/vue-char
 
 2. Remove any generated app-level ignore and editor settings that duplicate the root configuration.
 
-3. Use the [demo README](../patterns/vue-chart/README.md) as an example for documenting your app and its deployment.
+3. Use the [dashboard README](../patterns/digitaldashboard/README.md) as an example for documenting your app and its deployment.
 
 4. Optional: if the app will be served from a sub-folder (like GitHub Pages at `https://OWNER.github.io/REPO/`), add `base: "./"` to `patterns/web/vite.config.js`:
 
@@ -90,7 +90,7 @@ Then add files ending in `.test.js`, and `pnpm test` runs them too. `node --test
 
 ## 6. Use shared packages
 
-To use code from `packages/`, add it to the app's `package.json` with `workspace:*`, run `pnpm install`, then import it. The demo does this with `@matrix-cms/utils`:
+To use code from `packages/`, add it to the app's `package.json` with `workspace:*`, run `pnpm install`, then import it. For example, to use `@matrix-cms/utils`:
 
 ```json
 "dependencies": {
@@ -114,22 +114,15 @@ See [Creating a package](packages.md) to make your own.
 
 ## 7. Deploy it
 
-To publish the build output, copy a workflow from [Workflow examples](workflow-examples.md). The branch and repository examples build `patterns/vue-chart` by default; set `app-dir` under `with:` to build a different workspace package.
+To publish the build output, copy a workflow from [Workflow examples](workflow-examples.md). The branch and repository examples build `patterns/digitaldashboard` by default; set `app-dir` under `with:` to build a different workspace package.
 
-## How the demo is deployed
+## How the dashboard is deployed
 
-[`.github/workflows/build-and-deploy-demo.yml`](../.github/workflows/build-and-deploy-demo.yml) runs when a push to `development` changes `patterns/vue-chart/`, the demo workflow itself, or the reusable [`build-and-publish.yml`](../.github/workflows/build-and-publish.yml) workflow. It:
-
-1. builds `patterns/vue-chart`
-2. publishes `patterns/vue-chart/dist` to the `demo` branch.
-
-GitHub Pages serves that branch. To set this up once, go to **Settings → Pages**, choose **Deploy from a branch**, then pick the `demo` branch and the `/ (root)` folder.
-
-The workflow only runs in `qld-gov-au/matrix-cms`, so it does nothing in forks.
+The [dashboard deployment workflow](../.github/workflows/build-and-deploy-digitaldashboard.yml) publishes channel-specific JavaScript embeds to the `demo` branch, not a standalone site. See the [dashboard README](../patterns/digitaldashboard/README.md#deployment) for trigger rules, filenames and host page requirements.
 
 ## The demo app in your fork
 
-Your fork starts with the example in `patterns/vue-chart/`. Keep it as a reference or add your own app under `patterns/`.
+Your fork starts with the example in `patterns/digitaldashboard/`. Keep it as a reference or add your own app under `patterns/`.
 
 The [update steps](updating.md) keep your `patterns/` folder as it is, so Matrix CMS updates won't bring the demo back or change your copy. `packages/utils` is shared tooling, so it stays and keeps getting updates.
 

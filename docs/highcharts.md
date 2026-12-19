@@ -447,20 +447,9 @@ const chart = createChart(document.getElementById('chart'), {
 });
 ```
 
-## Working Examples
+## Dashboard Example
 
-The demo app includes comprehensive, working examples. See:
-- File: [`patterns/vue-chart/src/highcharts-examples.js`](../patterns/vue-chart/src/highcharts-examples.js)
-
-Examples demonstrate:
-1. Basic line charts
-2. Bar charts
-3. Pie charts
-4. Multiple series comparison
-5. Styled area charts
-6. Managing multiple charts
-7. Responsive charts
-8. Dynamic data updates
+The [Digital Projects Dashboard](../patterns/digitaldashboard/) uses Highcharts for its [project status bars](../patterns/digitaldashboard/src/projects.js).
 
 ## Usage in Your App
 
@@ -508,11 +497,11 @@ From the repository root:
 # Install all dependencies
 pnpm install
 
-# Run the demo app with Highcharts integration
-pnpm --filter @matrix-cms/demo dev
+# Run the dashboard locally
+pnpm --filter @matrix-cms/digitaldashboard dev
 
-# Build the demo app
-pnpm --filter @matrix-cms/demo build
+# Build the dashboard
+pnpm --filter @matrix-cms/digitaldashboard build
 
 # Run tests for the highcharts package
 pnpm --filter @matrix-cms/highcharts test

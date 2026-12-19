@@ -111,6 +111,24 @@ Each component keeps its own tests in `main.test.js` inside its folder; the scaf
 
 - `scripts/components.test.js` — discovers every component (nothing is listed by name) and checks the contract: the manifest `name` matches the folder, `mainFunction` exists and renders `example.data.json`, `main.js` exports the PascalCase class, and the component has its own tests.
 - `scripts/scaffold.test.js` and `scripts/library.test.js` — the scaffold and build, including the deployable preview files, run against throwaway fixture libraries.
+- `scripts/hbs.test.js` — the Handlebars precompile plugin used for QGDS templates.
+
+The `test` script preloads `scripts/hbs-register.js` so tests can import `.hbs` files. To run one file by hand, use `node --import ./scripts/hbs-register.js --test <file>`.
+
+### QGDS Handlebars templates
+
+A component can render the markup from a QGDS template instead of keeping its own copy. The template comes from the pinned `@qld-gov-au/qgds-bootstrap5` devDependency. See [accordion](dxp/lib/core/accordion/main.js) for an example:
+
+```javascript
+import template from '@qld-gov-au/qgds-bootstrap5/src/components/bs5/accordion/accordion.hbs';
+import { createQgdsRenderer, qgdsRichText } from '../../../../src/scripts/qgds-template.js';
+
+const render = createQgdsRenderer(template, toTemplateData);
+```
+
+The [shared adapter](src/scripts/qgds-template.js) registers the QGDS helpers and returns a renderer that both Squiz's `main` and the Matrix CMS class can call. Keep `toTemplateData` in the component: it maps manifest fields to the template's names, applies defaults, checks enum values against their allowed values and returns `null` when the component should render nothing.
+
+[`scripts/hbs.js`](scripts/hbs.js) maps `@qld-gov-au/qgds-bootstrap5/src/...` to the installed package and precompiles `.hbs` at build time so the DXP bundle needs only the Handlebars runtime, not the compiler or `new Function`. Handlebars escapes `{{ }}` output, so don't run `xssSafeContent` on those values as well. Pass rich text through `qgdsRichText` in your mapper to sanitise it before marking it safe for the template. Never pass unsanitised CMS input to raw output such as `{{{ }}}`. Changing the pinned QGDS version can change the markup, so bump the `version` in each affected component's manifest.
 
 ### Shared helpers
 
