@@ -1,6 +1,6 @@
 {
   "$schema": "http://localhost:5555/schemas/v1.json",
-  "version": "0.0.3",
+  "version": "0.1.0",
   "name": "accordion",
   "displayName": "Accordion",
   "description": "QGDS Bootstrap 5 - Accordion Component",
@@ -21,11 +21,6 @@
       "input": {
         "type": "object",
         "properties": {
-          "wrapperClasses": {
-            "type": "string",
-            "title": "Wrapper classes",
-            "default": ""
-          },
           "groupId": {
             "type": "string",
             "title": "Group ID"
